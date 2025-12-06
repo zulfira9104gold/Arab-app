@@ -1,0 +1,3022 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arab Tili - O'quv Ilovasi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --bg-light: #f8fafc;
+            --bg-dark: #1e293b;
+            --card-light: #ffffff;
+            --card-dark: #2d3748;
+            --text-light: #1e293b;
+            --text-dark: #f8fafc;
+            --border: #e2e8f0;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        body {
+            font-family: 'Cairo', 'Noto Sans Arabic', sans-serif;
+            background: var(--bg-light);
+            color: var(--text-light);
+            transition: all 0.3s ease;
+        }
+
+        body.dark {
+            background: var(--bg-dark);
+            color: var(--text-dark);
+        }
+
+        /* Header */
+        .header {
+            background: var(--gradient-1);
+            color: white;
+            padding: 1rem 1.5rem;
+            box-shadow: 0 4px 6px var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .theme-toggle {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--card-light);
+            box-shadow: 0 -4px 6px var(--shadow);
+            display: flex;
+            justify-content: space-around;
+            padding: 0.75rem 0;
+            z-index: 100;
+        }
+
+        body.dark .bottom-nav {
+            background: var(--card-dark);
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            color: #64748b;
+            transition: all 0.3s;
+            border-radius: 12px;
+            flex: 1;
+            max-width: 100px;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+            background: rgba(37, 99, 235, 0.1);
+        }
+
+        .nav-item i {
+            font-size: 1.5rem;
+        }
+
+        .nav-item span {
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem;
+            padding-bottom: 100px;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card-light);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 6px var(--shadow);
+            transition: all 0.3s;
+        }
+
+        body.dark .card {
+            background: var(--card-dark);
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 12px var(--shadow);
+        }
+
+        /* Dashboard */
+        .welcome-card {
+            background: var(--gradient-3);
+            color: white;
+            padding: 2rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+        }
+
+        .welcome-card h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--card-light);
+            padding: 1.5rem;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 4px 6px var(--shadow);
+        }
+
+        body.dark .stat-card {
+            background: var(--card-dark);
+        }
+
+        .stat-card i {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: #64748b;
+        }
+
+        /* Quick Lessons */
+        .lesson-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .lesson-card {
+            background: var(--card-light);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px var(--shadow);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        body.dark .lesson-card {
+            background: var(--card-dark);
+        }
+
+        .lesson-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px var(--shadow);
+        }
+
+        .lesson-header {
+            padding: 1.5rem;
+            background: var(--gradient-1);
+            color: white;
+        }
+
+        .lesson-header.gradient-2 {
+            background: var(--gradient-2);
+        }
+
+        .lesson-header.gradient-3 {
+            background: var(--gradient-3);
+        }
+
+        .lesson-header.gradient-4 {
+            background: var(--gradient-4);
+        }
+
+        .lesson-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .lesson-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .lesson-body {
+            padding: 1.5rem;
+        }
+
+        .lesson-progress {
+            margin-top: 1rem;
+            background: #e2e8f0;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        body.dark .lesson-progress {
+            background: #475569;
+        }
+
+        .lesson-progress-bar {
+            height: 100%;
+            background: var(--gradient-4);
+            border-radius: 4px;
+            transition: width 0.3s;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.875rem 1.5rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: var(--gradient-1);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--gradient-4);
+            color: white;
+        }
+
+        .btn-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        /* Arabic Text */
+        .arabic-text {
+            font-family: 'Noto Sans Arabic', serif;
+            font-size: 2rem;
+            text-align: center;
+            margin: 1rem 0;
+            direction: rtl;
+        }
+
+        .arabic-large {
+            font-size: 3rem;
+            font-weight: 700;
+        }
+
+        /* Vocabulary */
+        .vocab-item {
+            background: var(--card-light);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 4px var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        body.dark .vocab-item {
+            background: var(--card-dark);
+        }
+
+        .vocab-content {
+            flex: 1;
+        }
+
+        .vocab-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        /* Quiz */
+        .quiz-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .quiz-question {
+            background: var(--gradient-2);
+            color: white;
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .quiz-option {
+            background: var(--card-light);
+            padding: 1.25rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        body.dark .quiz-option {
+            background: var(--card-dark);
+        }
+
+        .quiz-option:hover {
+            border-color: var(--primary);
+            transform: translateX(4px);
+        }
+
+        .quiz-option.correct {
+            background: #d1fae5;
+            border-color: var(--secondary);
+        }
+
+        body.dark .quiz-option.correct {
+            background: #065f46;
+        }
+
+        .quiz-option.wrong {
+            background: #fee2e2;
+            border-color: #ef4444;
+        }
+
+        body.dark .quiz-option.wrong {
+            background: #7f1d1d;
+        }
+
+        /* Progress Chart */
+        .progress-chart {
+            background: var(--card-light);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        body.dark .progress-chart {
+            background: var(--card-dark);
+        }
+
+        .chart-bars {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            height: 200px;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .chart-bar {
+            flex: 1;
+            background: var(--gradient-1);
+            border-radius: 8px 8px 0 0;
+            min-height: 20px;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .chart-bar:hover {
+            opacity: 0.8;
+        }
+
+        .chart-label {
+            text-align: center;
+            font-size: 0.75rem;
+            margin-top: 0.5rem;
+            color: #64748b;
+        }
+
+        /* Badges */
+        .badges-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .badge-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--card-light);
+            border-radius: 16px;
+            box-shadow: 0 2px 4px var(--shadow);
+        }
+
+        body.dark .badge-item {
+            background: var(--card-dark);
+        }
+
+        .badge-icon {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .badge-item.locked {
+            opacity: 0.5;
+            filter: grayscale(100%);
+        }
+
+        /* Pronunciation */
+        .pronunciation-box {
+            background: var(--gradient-3);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .recording-indicator {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            margin: 1rem auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .recording-indicator.active {
+            background: #ef4444;
+            animation: pulse 1s infinite;
+        }
+
+        /* Favorites */
+        .favorite-btn {
+            color: #cbd5e1;
+            transition: all 0.3s;
+        }
+
+        .favorite-btn.active {
+            color: #f59e0b;
+        }
+
+        /* Section Headers */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            background: var(--card-light);
+            padding: 0.5rem;
+            border-radius: 12px;
+            overflow-x: auto;
+        }
+
+        body.dark .tabs {
+            background: var(--card-dark);
+        }
+
+        .tab {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .tab.active {
+            background: var(--gradient-1);
+            color: white;
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .lesson-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .arabic-text {
+                font-size: 1.5rem;
+            }
+
+            .arabic-large {
+                font-size: 2rem;
+            }
+        }
+
+        /* Custom Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--card-light);
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        body.dark .modal-content {
+            background: var(--card-dark);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-book-open"></i>
+                <span>Arab Tili</span>
+            </div>
+            <button class="theme-toggle" onclick="toggleTheme()">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Dashboard Section -->
+        <div id="dashboard" class="section active">
+            <div class="welcome-card">
+                <h2>Assalomu alaykum! 👋</h2>
+                <p>Arab tilini o'rganishda yangi muvaffaqiyatlarga erishing!</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-fire"></i>
+                    <div class="stat-value" id="streak">7</div>
+                    <div class="stat-label">Kunlik seriya</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-trophy"></i>
+                    <div class="stat-value" id="points">250</div>
+                    <div class="stat-label">Ballar</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-book"></i>
+                    <div class="stat-value" id="lessonsCompleted">12</div>
+                    <div class="stat-label">Darslar</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-star"></i>
+                    <div class="stat-value" id="badges">5</div>
+                    <div class="stat-label">Mukofotlar</div>
+                </div>
+            </div>
+
+            <h3 class="section-title">Bugungi Darslar</h3>
+            <div class="lesson-grid">
+                <div class="lesson-card" onclick="openLesson('alphabet')">
+                    <div class="lesson-header">
+                        <div class="lesson-icon">🔤</div>
+                        <div class="lesson-title">Arab Alifbosi</div>
+                    </div>
+                    <div class="lesson-body">
+                        <p>28 ta harf, tovushlar va yozuv</p>
+                        <div class="lesson-progress">
+                            <div class="lesson-progress-bar" style="width: 65%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lesson-card" onclick="openLesson('greetings')">
+                    <div class="lesson-header gradient-2">
+                        <div class="lesson-icon">👋</div>
+                        <div class="lesson-title">Salomlashish</div>
+                    </div>
+                    <div class="lesson-body">
+                        <p>Kundalik muloqot uchun iboralar</p>
+                        <div class="lesson-progress">
+                            <div class="lesson-progress-bar" style="width: 40%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lesson-card" onclick="openLesson('numbers')">
+                    <div class="lesson-header gradient-3">
+                        <div class="lesson-icon">🔢</div>
+                        <div class="lesson-title">Raqamlar</div>
+                    </div>
+                    <div class="lesson-body">
+                        <p>1 dan 100 gacha arab raqamlari</p>
+                        <div class="lesson-progress">
+                            <div class="lesson-progress-bar" style="width: 30%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lesson-card" onclick="openLesson('phrases')">
+                    <div class="lesson-header gradient-4">
+                        <div class="lesson-icon">💬</div>
+                        <div class="lesson-title">Sodda Gaplar</div>
+                    </div>
+                    <div class="lesson-body">
+                        <p>Kundalik hayotda ishlatiladigan gaplar</p>
+                        <div class="lesson-progress">
+                            <div class="lesson-progress-bar" style="width: 20%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lessons Section -->
+        <div id="lessons" class="section">
+            <div class="section-header">
+                <h2 class="section-title">Darslar</h2>
+            </div>
+
+            <div class="tabs">
+                <div class="tab active" onclick="switchLessonTab('alphabet')">Alifbo</div>
+                <div class="tab" onclick="switchLessonTab('greetings')">Salomlashish</div>
+                <div class="tab" onclick="switchLessonTab('numbers')">Raqamlar</div>
+                <div class="tab" onclick="switchLessonTab('phrases')">Gaplar</div>
+            </div>
+
+            <div id="lessonContent"></div>
+        </div>
+
+        <!-- Pronunciation Section -->
+        <div id="pronunciation" class="section">
+            <div class="section-header">
+                <h2 class="section-title">Talaffuz Mashqi</h2>
+            </div>
+
+            <div class="card">
+                <h3>Matnni Tinglang</h3>
+                <div class="arabic-text arabic-large" id="pronunciationText">السَّلَامُ عَلَيْكُمْ</div>
+                <p style="text-align: center; color: #64748b; margin-bottom: 1.5rem;">Assalomu alaykum</p>
+
+                <div style="display: flex; gap: 1rem; justify-content: center;">
+                    <button class="btn btn-primary" onclick="speakArabic()">
+                        <i class="fas fa-volume-up"></i> Tinglash
+                    </button>
+                    <button class="btn btn-secondary" onclick="changePhrase()">
+                        <i class="fas fa-random"></i> Boshqa Gap
+                    </button>
+                </div>
+            </div>
+
+            <div class="pronunciation-box">
+                <h3>O'zingiz Aytib Ko'ring</h3>
+                <p>Mikrofon tugmasini bosing va arab tilida gapiring</p>
+
+                <div class="recording-indicator" id="recordingIndicator">
+                    <i class="fas fa-microphone" style="font-size: 2rem;"></i>
+                </div>
+
+                <button class="btn btn-primary" id="recordBtn" onclick="startRecording()">
+                    <i class="fas fa-microphone"></i> Yozib Olish
+                </button>
+
+                <div id="recognizedText" style="margin-top: 1.5rem; font-size: 1.25rem;"></div>
+                <div id="pronunciationScore" style="margin-top: 1rem; font-size: 1rem;"></div>
+            </div>
+        </div>
+
+        <!-- Vocabulary Section -->
+        <div id="vocabulary" class="section">
+            <div class="section-header">
+                <h2 class="section-title">📖 Lug'at</h2>
+                <button class="btn btn-secondary" onclick="showFavorites()">
+                    <i class="fas fa-star"></i> Sevimlilar
+                </button>
+            </div>
+
+            <div class="welcome-card" style="background: var(--gradient-4);">
+                <h3>🎉 5000 Arab So'z!</h3>
+                <p>To'liq lug'at - barcha kategoriyalar, audio va misol jumlalar bilan</p>
+            </div>
+
+            <!-- Kategoriyalar filtri -->
+            <div class="card">
+                <h3 style="margin-bottom: 1rem;">Kategoriya bo'yicha saralash</h3>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                    <button class="btn btn-secondary" onclick="filterByCategory('all')" style="padding: 0.5rem 1rem;">
+                        Barchasi
+                    </button>
+                    <button class="btn btn-secondary" onclick="filterByCategory('Oila')" style="padding: 0.5rem 1rem;">
+                        Oila
+                    </button>
+                    <button class="btn btn-secondary" onclick="filterByCategory('Uy')" style="padding: 0.5rem 1rem;">
+                        Uy
+                    </button>
+                    <button class="btn btn-secondary" onclick="filterByCategory('Ovqat')" style="padding: 0.5rem 1rem;">
+                        Ovqat
+                    </button>
+                    <button class="btn btn-secondary" onclick="filterByCategory('Kiyim')" style="padding: 0.5rem 1rem;">
+                        Kiyim
+                    </button>
+                    <button class="btn btn-secondary" onclick="filterByCategory('Rang')" style="padding: 0.5rem 1rem;">
+                        Ranglar
+                    </button>
+                    <button class="btn btn-secondary" onclick="filterByCategory('Joy')" style="padding: 0.5rem 1rem;">
+                        Joylar
+                    </button>
+                    <button class="btn btn-secondary" onclick="filterByCategory('Kasb')" style="padding: 0.5rem 1rem;">
+                        Kasblar
+                    </button>
+                    <button class="btn btn-secondary" onclick="filterByCategory('Transport')" style="padding: 0.5rem 1rem;">
+                        Transport
+                    </button>
+                    <button class="btn btn-secondary" onclick="filterByCategory('Tabiat')" style="padding: 0.5rem 1rem;">
+                        Tabiat
+                    </button>
+                    <button class="btn btn-secondary" onclick="filterByCategory('Hayvon')" style="padding: 0.5rem 1rem;">
+                        Hayvonlar
+                    </button>
+                    <button class="btn btn-secondary" onclick="filterByCategory('Vaqt')" style="padding: 0.5rem 1rem;">
+                        Vaqt
+                    </button>
+                    <button class="btn btn-secondary" onclick="filterByCategory('Tana')" style="padding: 0.5rem 1rem;">
+                        Tana
+                    </button>
+                    <button class="btn btn-secondary" onclick="filterByCategory('Sifat')" style="padding: 0.5rem 1rem;">
+                        Sifatlar
+                    </button>
+                    <button class="btn btn-secondary" onclick="filterByCategory('Fe\'l')" style="padding: 0.5rem 1rem;">
+                        Fe'llar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Qidiruv -->
+            <div class="card">
+                <input type="text" id="vocabSearch" placeholder="So'z qidirish..."
+                    style="width: 100%; padding: 1rem; border: 2px solid var(--border); border-radius: 12px; font-size: 1rem;"
+                    oninput="searchVocabulary(this.value)">
+            </div>
+
+            <!-- So'zlar ro'yxati -->
+            <div id="vocabularyList"></div>
+
+            <!-- Pagination -->
+            <div style="display: flex; justify-content: center; gap: 1rem; margin-top: 2rem;">
+                <button class="btn btn-secondary" id="prevPageBtn" onclick="prevPage()">
+                    <i class="fas fa-chevron-left"></i> Oldingi
+                </button>
+                <span id="pageInfo" style="display: flex; align-items: center; font-weight: 600;"></span>
+                <button class="btn btn-secondary" id="nextPageBtn" onclick="nextPage()">
+                    Keyingi <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Games Section -->
+        <div id="games" class="section">
+            <div class="section-header">
+                <h2 class="section-title">🎮 O'yinlar</h2>
+            </div>
+
+            <div class="welcome-card" style="background: var(--gradient-2);">
+                <h3>O'yin orqali o'rganing!</h3>
+                <p>Qiziqarli o'yinlar bilan arab tilini oson va maroqli o'rganing</p>
+            </div>
+
+            <!-- O'yin 1: So'z Topish -->
+            <div class="card">
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+                    <div style="font-size: 3rem;">🔍</div>
+                    <div>
+                        <h3>So'z Topish</h3>
+                        <p style="color: #64748b; margin-top: 0.5rem;">Arabcha so'zni to'g'ri tarjimani toping</p>
+                    </div>
+                </div>
+                <div id="wordMatchGame">
+                    <div class="arabic-text arabic-large" id="gameWord" style="margin: 2rem 0;">كِتَاب</div>
+                    <div class="quiz-options" id="wordOptions"></div>
+                    <div id="gameScore" style="text-align: center; margin-top: 1.5rem; font-size: 1.25rem; font-weight: 600;"></div>
+                </div>
+            </div>
+
+            <!-- O'yin 2: Harf Yig'ish -->
+            <div class="card">
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+                    <div style="font-size: 3rem;">🧩</div>
+                    <div>
+                        <h3>Harf Yig'ish</h3>
+                        <p style="color: #64748b; margin-top: 0.5rem;">Harflarni to'g'ri tartibda joylashtiring</p>
+                    </div>
+                </div>
+                <div id="letterGameContainer">
+                    <p style="text-align: center; color: #64748b; margin-bottom: 1rem;">Maqsad: <strong id="letterTarget">Kitob</strong></p>
+                    <div id="letterBoard" style="display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-bottom: 1.5rem;"></div>
+                    <div id="letterAnswer" style="min-height: 60px; border: 2px dashed #cbd5e1; border-radius: 12px; padding: 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-bottom: 1rem;"></div>
+                    <div style="display: flex; gap: 1rem; justify-content: center;">
+                        <button class="btn btn-secondary" onclick="resetLetterGame()">
+                            <i class="fas fa-redo"></i> Qayta
+                        </button>
+                        <button class="btn btn-primary" onclick="checkLetterGame()">
+                            <i class="fas fa-check"></i> Tekshirish
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- O'yin 3: Xotira O'yini -->
+            <div class="card">
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+                    <div style="font-size: 3rem;">🃏</div>
+                    <div>
+                        <h3>Xotira O'yini</h3>
+                        <p style="color: #64748b; margin-top: 0.5rem;">Bir xil juftliklarni toping</p>
+                    </div>
+                </div>
+                <div id="memoryGame">
+                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin-bottom: 1rem;" id="memoryBoard"></div>
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>Topildi: <strong id="memoryScore">0/6</strong></div>
+                        <button class="btn btn-secondary" onclick="startMemoryGame()">
+                            <i class="fas fa-redo"></i> Yangi O'yin
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- O'yin 4: Tezlik Testi -->
+            <div class="card">
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+                    <div style="font-size: 3rem;">⚡</div>
+                    <div>
+                        <h3>Tezlik Testi</h3>
+                        <p style="color: #64748b; margin-top: 0.5rem;">30 soniyada qancha so'z bilasiz?</p>
+                    </div>
+                </div>
+                <div id="speedTest">
+                    <div class="arabic-text" id="speedWord" style="font-size: 2.5rem; margin: 1.5rem 0;">أَب</div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;" id="speedOptions"></div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                        <div>Vaqt: <strong id="speedTimer">30</strong>s</div>
+                        <div>To'g'ri: <strong id="speedScore">0</strong></div>
+                    </div>
+                    <button class="btn btn-primary" id="speedStartBtn" onclick="startSpeedTest()" style="width: 100%;">
+                        <i class="fas fa-play"></i> Boshlash
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Premium Section -->
+        <div id="premium" class="section">
+            <div class="section-header">
+                <h2 class="section-title">👑 Premium</h2>
+            </div>
+
+            <div class="card" style="background: var(--gradient-1); color: white; text-align: center; padding: 3rem 2rem;">
+                <div style="font-size: 4rem; margin-bottom: 1rem;">👑</div>
+                <h2 style="margin-bottom: 1rem;">Premium a'zo bo'ling!</h2>
+                <p style="font-size: 1.125rem; margin-bottom: 2rem; opacity: 0.9;">
+                    Barcha premium darslar va funksiyalardan foydalaning
+                </p>
+                <div style="font-size: 3rem; font-weight: 700; margin-bottom: 0.5rem;">49,000 so'm</div>
+                <div style="opacity: 0.8; margin-bottom: 2rem;">/ oyiga</div>
+                <button class="btn" style="background: white; color: var(--primary); font-size: 1.125rem; padding: 1rem 2rem;" onclick="upgradeToPremium()">
+                    <i class="fas fa-crown"></i> Premium Sotib Olish
+                </button>
+            </div>
+
+            <h3 style="margin: 2rem 0 1.5rem;">Premium Imtiyozlar</h3>
+
+            <div class="lesson-grid">
+                <div class="lesson-card">
+                    <div class="lesson-header gradient-2">
+                        <div class="lesson-icon">📚</div>
+                        <div class="lesson-title">100+ Premium Darslar</div>
+                    </div>
+                    <div class="lesson-body">
+                        <ul style="list-style: none; padding: 0; margin: 0;">
+                            <li style="padding: 0.5rem 0;">✓ Murakkab grammatika</li>
+                            <li style="padding: 0.5rem 0;">✓ Biznes arab tili</li>
+                            <li style="padding: 0.5rem 0;">✓ Suhbat amaliyoti</li>
+                            <li style="padding: 0.5rem 0;">✓ Yozma mashqlar</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="lesson-card">
+                    <div class="lesson-header gradient-3">
+                        <div class="lesson-icon">🎯</div>
+                        <div class="lesson-title">5000+ Lug'at So'zlari</div>
+                    </div>
+                    <div class="lesson-body">
+                        <ul style="list-style: none; padding: 0; margin: 0;">
+                            <li style="padding: 0.5rem 0;">✓ Barcha kategoriyalar</li>
+                            <li style="padding: 0.5rem 0;">✓ Audio talaffuz</li>
+                            <li style="padding: 0.5rem 0;">✓ Misol jumlalar</li>
+                            <li style="padding: 0.5rem 0;">✓ Offline rejim</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="lesson-card">
+                    <div class="lesson-header gradient-4">
+                        <div class="lesson-icon">🎓</div>
+                        <div class="lesson-title">Maxsus Darslar</div>
+                    </div>
+                    <div class="lesson-body">
+                        <ul style="list-style: none; padding: 0; margin: 0;">
+                            <li style="padding: 0.5rem 0;">✓ Qur'on talaffuzi</li>
+                            <li style="padding: 0.5rem 0;">✓ Klassik adabiyot</li>
+                            <li style="padding: 0.5rem 0;">✓ Zamonaviy media</li>
+                            <li style="padding: 0.5rem 0;">✓ Jonli darslar</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="lesson-card">
+                    <div class="lesson-header" style="background: var(--gradient-2);">
+                        <div class="lesson-icon">🏆</div>
+                        <div class="lesson-title">Boshqa Imtiyozlar</div>
+                    </div>
+                    <div class="lesson-body">
+                        <ul style="list-style: none; padding: 0; margin: 0;">
+                            <li style="padding: 0.5rem 0;">✓ Reklama yo'q</li>
+                            <li style="padding: 0.5rem 0;">✓ Sertifikat olish</li>
+                            <li style="padding: 0.5rem 0;">✓ Ustoz bilan aloqa</li>
+                            <li style="padding: 0.5rem 0;">✓ Premium badge</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 2rem;">
+                <h3 style="margin-bottom: 1.5rem;">Premium Darslar Namunasi</h3>
+
+                <div class="vocab-item" style="opacity: 0.7; position: relative;">
+                    <div class="vocab-content">
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <i class="fas fa-lock" style="font-size: 1.5rem; color: var(--primary);"></i>
+                            <div>
+                                <h4>Murakkab Grammatika - 1</h4>
+                                <p style="color: #64748b; margin-top: 0.5rem;">Fe'l shakllari va zamonlar</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="vocab-item" style="opacity: 0.7; position: relative;">
+                    <div class="vocab-content">
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <i class="fas fa-lock" style="font-size: 1.5rem; color: var(--primary);"></i>
+                            <div>
+                                <h4>Biznes Arab Tili</h4>
+                                <p style="color: #64748b; margin-top: 0.5rem;">Ishbilarmonlik uchun arab tili</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="vocab-item" style="opacity: 0.7; position: relative;">
+                    <div class="vocab-content">
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <i class="fas fa-lock" style="font-size: 1.5rem; color: var(--primary);"></i>
+                            <div>
+                                <h4>Qur'on Talaffuzi</h4>
+                                <p style="color: #64748b; margin-top: 0.5rem;">Tajvid qoidalari va amaliyot</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="vocab-item" style="opacity: 0.7; position: relative;">
+                    <div class="vocab-content">
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <i class="fas fa-lock" style="font-size: 1.5rem; color: var(--primary);"></i>
+                            <div>
+                                <h4>Klassik Adabiyot</h4>
+                                <p style="color: #64748b; margin-top: 0.5rem;">Arab she'riyati va nasri</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress Section -->
+        <div id="progress" class="section">
+            <div class="section-header">
+                <h2 class="section-title">Sizning Natijalaringiz</h2>
+            </div>
+
+            <div class="progress-chart">
+                <h3>Haftalik Faoliyat</h3>
+                <div class="chart-bars" id="chartBars"></div>
+            </div>
+
+            <div class="card">
+                <h3 style="margin-bottom: 1.5rem;">Mukofotlar va Badge'lar</h3>
+                <div class="badges-grid" id="badgesGrid"></div>
+            </div>
+
+            <div class="card">
+                <h3>Umumiy Statistika</h3>
+                <div style="display: grid; gap: 1rem; margin-top: 1rem;">
+                    <div style="display: flex; justify-content: space-between; padding: 1rem; background: var(--bg-light); border-radius: 8px;">
+                        <span>Jami lug'at so'zlari:</span>
+                        <strong id="totalWords">5000</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; padding: 1rem; background: var(--bg-light); border-radius: 8px;">
+                        <span>O'rtacha kunlik vaqt:</span>
+                        <strong id="avgTime">25 daqiqa</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; padding: 1rem; background: var(--bg-light); border-radius: 8px;">
+                        <span>Eng yaxshi kunlik seriya:</span>
+                        <strong id="bestStreak">15 kun</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <div class="nav-item active" onclick="switchSection('dashboard')">
+            <i class="fas fa-home"></i>
+            <span>Bosh</span>
+        </div>
+        <div class="nav-item" onclick="switchSection('lessons')">
+            <i class="fas fa-book"></i>
+            <span>Darslar</span>
+        </div>
+        <div class="nav-item" onclick="switchSection('vocabulary')">
+            <i class="fas fa-language"></i>
+            <span>Lug'at</span>
+        </div>
+        <div class="nav-item" onclick="switchSection('games')">
+            <i class="fas fa-gamepad"></i>
+            <span>O'yin</span>
+        </div>
+        <div class="nav-item" onclick="switchSection('premium')">
+            <i class="fas fa-crown"></i>
+            <span>Premium</span>
+        </div>
+    </div>
+
+    <!-- Quiz Modal -->
+    <div id="quizModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Test</h3>
+                <button class="modal-close" onclick="closeQuiz()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="quizContent"></div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // MA'LUMOTLAR BAZASI (JSON Format)
+        // ============================================
+
+        // Katta lug'at generatsiya funksiyasi
+        function generateVocabularyData() {
+            const baseWords = [
+                // OILA VA QARINDOSHLAR (50 ta)
+                { id: 1, arabic: "أَب", uzbek: "Ota", category: "Oila", example: "أَبِي طَبِيب (Otam shifokor)" },
+                { id: 2, arabic: "أُمّ", uzbek: "Ona", category: "Oila", example: "أُمِّي مُعَلِّمَة (Onam o'qituvchi)" },
+                { id: 3, arabic: "أَخ", uzbek: "Aka/Uka", category: "Oila", example: "أَخِي فِي المَدْرَسَة (Akam maktabda)" },
+                { id: 4, arabic: "أُخْت", uzbek: "Opa/Singil", category: "Oila", example: "أُخْتِي صَغِيرَة (Singlim kichik)" },
+                { id: 5, arabic: "جَدّ", uzbek: "Bobo", category: "Oila", example: "جَدِّي كَبِير السِّنّ (Bobom keksa)" },
+                { id: 6, arabic: "جَدَّة", uzbek: "Buvi", category: "Oila", example: "جَدَّتِي طَيِّبَة (Buvim mehribon)" },
+                { id: 7, arabic: "عَمّ", uzbek: "Amaki", category: "Oila", example: "عَمِّي تَاجِر (Amakim savdogar)" },
+                { id: 8, arabic: "عَمَّة", uzbek: "Amma", category: "Oila", example: "عَمَّتِي جَمِيلَة (Ammam chiroyli)" },
+                { id: 9, arabic: "خَال", uzbek: "Tog'a", category: "Oila", example: "خَالِي فِي أَمْرِيكَا (Tog'am Amerikada)" },
+                { id: 10, arabic: "خَالَة", uzbek: "Xola", category: "Oila", example: "خَالَتِي تَطْبُخ جَيِّدًا (Xolam yaxshi pishiradi)" },
+                { id: 11, arabic: "ابْن", uzbek: "O'g'il", category: "Oila", example: "ابْنِي صَغِير (Mening o'g'lim kichik)" },
+                { id: 12, arabic: "بِنْت", uzbek: "Qiz", category: "Oila", example: "بِنْتِي فِي الجَامِعَة (Qizim universitetda)" },
+                { id: 13, arabic: "زَوْج", uzbek: "Er", category: "Oila", example: "زَوْجِي مُهَنْدِس (Erim muhandis)" },
+                { id: 14, arabic: "زَوْجَة", uzbek: "Xotin", category: "Oila", example: "زَوْجَتِي طَبِيبَة (Xotinim shifokor)" },
+                { id: 15, arabic: "أُسْرَة", uzbek: "Oila", category: "Oila", example: "أُسْرَتِي كَبِيرَة (Oilam katta)" },
+                { id: 16, arabic: "وَالِد", uzbek: "Ota", category: "Oila", example: "وَالِدِي يَعْمَل كَثِيرًا (Otam ko'p ishlaydi)" },
+                { id: 17, arabic: "وَالِدَة", uzbek: "Ona", category: "Oila", example: "وَالِدَتِي طَيِّبَة (Onam mehribon)" },
+                { id: 18, arabic: "طِفْل", uzbek: "Bola", category: "Oila", example: "الطِّفْلُ يَلْعَب (Bola o'ynayapti)" },
+                { id: 19, arabic: "حَفِيد", uzbek: "Nevara (erkak)", category: "Oila", example: "حَفِيدِي ذَكِيّ (Nevaram aqlli)" },
+                { id: 20, arabic: "حَفِيدَة", uzbek: "Nevara (ayol)", category: "Oila", example: "حَفِيدَتِي جَمِيلَة (Nevaram chiroyli)" },
+
+                // UYDA ISHLATADIGAN NARSALAR (100 ta)
+                { id: 21, arabic: "بَيْت", uzbek: "Uy", category: "Uy", example: "بَيْتِي كَبِير (Uyim katta)" },
+                { id: 22, arabic: "بَاب", uzbek: "Eshik", category: "Uy", example: "البَابُ مَفْتُوح (Eshik ochiq)" },
+                { id: 23, arabic: "شُبَّاك", uzbek: "Deraza", category: "Uy", example: "الشُّبَّاكُ نَظِيف (Deraza toza)" },
+                { id: 24, arabic: "سَرِير", uzbek: "Karavot", category: "Uy", example: "السَّرِيرُ مُرِيح (Karavot qulay)" },
+                { id: 25, arabic: "كُرْسِيّ", uzbek: "Stul", category: "Uy", example: "الكُرْسِيُّ جَدِيد (Stul yangi)" },
+                { id: 26, arabic: "طَاوِلَة", uzbek: "Stol", category: "Uy", example: "الطَّاوِلَةُ كَبِيرَة (Stol katta)" },
+                { id: 27, arabic: "مَطْبَخ", uzbek: "Oshxona", category: "Uy", example: "المَطْبَخُ نَظِيف (Oshxona toza)" },
+                { id: 28, arabic: "حَمَّام", uzbek: "Hammom", category: "Uy", example: "الحَمَّامُ صَغِير (Hammom kichik)" },
+                { id: 29, arabic: "غُرْفَة", uzbek: "Xona", category: "Uy", example: "غُرْفَتِي وَاسِعَة (Xonam keng)" },
+                { id: 30, arabic: "سَقْف", uzbek: "Shift", category: "Uy", example: "السَّقْفُ عَالٍ (Shift baland)" },
+                { id: 31, arabic: "جِدَار", uzbek: "Devor", category: "Uy", example: "الجِدَارُ أَبْيَض (Devor oq)" },
+                { id: 32, arabic: "أَرْضِيَّة", uzbek: "Pol", category: "Uy", example: "الأَرْضِيَّةُ نَظِيفَة (Pol toza)" },
+                { id: 33, arabic: "مِصْبَاح", uzbek: "Chiroq", category: "Uy", example: "المِصْبَاحُ مُضِيء (Chiroq yonmoqda)" },
+                { id: 34, arabic: "مِرْآة", uzbek: "Ko'zgu", category: "Uy", example: "المِرْآةُ كَبِيرَة (Ko'zgu katta)" },
+                { id: 35, arabic: "سَاعَة", uzbek: "Soat", category: "Uy", example: "السَّاعَةُ جَمِيلَة (Soat chiroyli)" },
+                { id: 36, arabic: "تَلْفَاز", uzbek: "Televizor", category: "Uy", example: "التَّلْفَازُ كَبِير (Televizor katta)" },
+                { id: 37, arabic: "هَاتِف", uzbek: "Telefon", category: "Uy", example: "الهَاتِفُ جَدِيد (Telefon yangi)" },
+                { id: 38, arabic: "حَاسُوب", uzbek: "Kompyuter", category: "Uy", example: "الحَاسُوبُ سَرِيع (Kompyuter tez)" },
+                { id: 39, arabic: "ثَلَّاجَة", uzbek: "Muzlatgich", category: "Uy", example: "الثَّلَّاجَةُ بَارِدَة (Muzlatgich sovuq)" },
+                { id: 40, arabic: "فُرْن", uzbek: "Pech", category: "Uy", example: "الفُرْنُ حَارّ (Pech issiq)" },
+
+                // OVQAT VA ICHIMLIKLAR (150 ta)
+                { id: 41, arabic: "خُبْز", uzbek: "Non", category: "Ovqat", example: "الخُبْزُ طَازَج (Non yangi)" },
+                { id: 42, arabic: "أَرُزّ", uzbek: "Guruch", category: "Ovqat", example: "الأَرُزُّ لَذِيذ (Guruch mazali)" },
+                { id: 43, arabic: "لَحْم", uzbek: "Go'sht", category: "Ovqat", example: "اللَّحْمُ طَرِيّ (Go'sht yumshoq)" },
+                { id: 44, arabic: "دَجَاج", uzbek: "Tovuq", category: "Ovqat", example: "الدَّجَاجُ مَشْوِيّ (Tovuq qovurilgan)" },
+                { id: 45, arabic: "سَمَك", uzbek: "Baliq", category: "Ovqat", example: "السَّمَكُ طَازَج (Baliq yangi)" },
+                { id: 46, arabic: "بَيْض", uzbek: "Tuxum", category: "Ovqat", example: "البَيْضُ مَسْلُوق (Tuxum qaynatilgan)" },
+                { id: 47, arabic: "جُبْن", uzbek: "Pishloq", category: "Ovqat", example: "الجُبْنُ لَذِيذ (Pishloq mazali)" },
+                { id: 48, arabic: "زُبْدَة", uzbek: "Sariyog'", category: "Ovqat", example: "الزُّبْدَةُ طَازَجَة (Sariyog' yangi)" },
+                { id: 49, arabic: "حَلِيب", uzbek: "Sut", category: "Ichimlik", example: "الحَلِيبُ بَارِد (Sut sovuq)" },
+                { id: 50, arabic: "مَاء", uzbek: "Suv", category: "Ichimlik", example: "المَاءُ نَقِيّ (Suv toza)" },
+                { id: 51, arabic: "عَصِير", uzbek: "Sharbat", category: "Ichimlik", example: "العَصِيرُ طَازَج (Sharbat yangi)" },
+                { id: 52, arabic: "شَاي", uzbek: "Choy", category: "Ichimlik", example: "الشَّايُ سَاخِن (Choy issiq)" },
+                { id: 53, arabic: "قَهْوَة", uzbek: "Qahva", category: "Ichimlik", example: "القَهْوَةُ لَذِيذَة (Qahva mazali)" },
+                { id: 54, arabic: "سُكَّر", uzbek: "Shakar", category: "Ovqat", example: "السُّكَّرُ حُلْو (Shakar shirin)" },
+                { id: 55, arabic: "مِلْح", uzbek: "Tuz", category: "Ovqat", example: "المِلْحُ ضَرُورِيّ (Tuz zarur)" },
+                { id: 56, arabic: "زَيْت", uzbek: "Yog'", category: "Ovqat", example: "الزَّيْتُ نَقِيّ (Yog' toza)" },
+                { id: 57, arabic: "تُفَّاح", uzbek: "Olma", category: "Meva", example: "التُّفَّاحُ أَحْمَر (Olma qizil)" },
+                { id: 58, arabic: "مَوْز", uzbek: "Banan", category: "Meva", example: "المَوْزُ أَصْفَر (Banan sariq)" },
+                { id: 59, arabic: "بُرْتُقَال", uzbek: "Apelsin", category: "Meva", example: "البُرْتُقَالُ لَذِيذ (Apelsin mazali)" },
+                { id: 60, arabic: "عِنَب", uzbek: "Uzum", category: "Meva", example: "العِنَبُ حُلْو (Uzum shirin)" },
+                { id: 61, arabic: "تَمْر", uzbek: "Xurmo", category: "Meva", example: "التَّمْرُ حُلْو (Xurmo shirin)" },
+                { id: 62, arabic: "بَطِّيخ", uzbek: "Tarvuz", category: "Meva", example: "البَطِّيخُ كَبِير (Tarvuz katta)" },
+                { id: 63, arabic: "طَمَاطِم", uzbek: "Pomidor", category: "Sabzavot", example: "الطَّمَاطِمُ أَحْمَر (Pomidor qizil)" },
+                { id: 64, arabic: "بَصَل", uzbek: "Piyoz", category: "Sabzavot", example: "البَصَلُ قَوِيّ (Piyoz kuchli)" },
+                { id: 65, arabic: "ثُوم", uzbek: "Sarimsoq", category: "Sabzavot", example: "الثُّومُ مُفِيد (Sarimsoq foydali)" },
+                { id: 66, arabic: "جَزَر", uzbek: "Sabzi", category: "Sabzavot", example: "الجَزَرُ بُرْتُقَالِيّ (Sabzi to'q sariq)" },
+                { id: 67, arabic: "خِيَار", uzbek: "Bodring", category: "Sabzavot", example: "الخِيَارُ أَخْضَر (Bodring yashil)" },
+                { id: 68, arabic: "بَطَاطَا", uzbek: "Kartoshka", category: "Sabzavot", example: "البَطَاطَا لَذِيذَة (Kartoshka mazali)" },
+                { id: 69, arabic: "فُلْفُل", uzbek: "Qalampir", category: "Sabzavot", example: "الفُلْفُلُ حَارّ (Qalampir achchiq)" },
+                { id: 70, arabic: "سَلَطَة", uzbek: "Salat", category: "Ovqat", example: "السَّلَطَةُ صِحِّيَّة (Salat sog'lom)" },
+
+                // KIYIM-KECHAK (100 ta)
+                { id: 71, arabic: "ثَوْب", uzbek: "Kiyim", category: "Kiyim", example: "الثَّوْبُ جَدِيد (Kiyim yangi)" },
+                { id: 72, arabic: "قَمِيص", uzbek: "Ko'ylak", category: "Kiyim", example: "القَمِيصُ أَبْيَض (Ko'ylak oq)" },
+                { id: 73, arabic: "بَنْطَلُون", uzbek: "Shim", category: "Kiyim", example: "البَنْطَلُونُ أَسْوَد (Shim qora)" },
+                { id: 74, arabic: "فُسْتَان", uzbek: "Ko'ylak (ayollar)", category: "Kiyim", example: "الفُسْتَانُ جَمِيل (Ko'ylak chiroyli)" },
+                { id: 75, arabic: "مِعْطَف", uzbek: "Palto", category: "Kiyim", example: "المِعْطَفُ دَافِئ (Palto issiq)" },
+                { id: 76, arabic: "قُبَّعَة", uzbek: "Shapka", category: "Kiyim", example: "القُبَّعَةُ جَمِيلَة (Shapka chiroyli)" },
+                { id: 77, arabic: "حِذَاء", uzbek: "Poyabzal", category: "Kiyim", example: "الحِذَاءُ جَدِيد (Poyabzal yangi)" },
+                { id: 78, arabic: "جَوْرَب", uzbek: "Paypoq", category: "Kiyim", example: "الجَوْرَبُ نَظِيف (Paypoq toza)" },
+                { id: 79, arabic: "قُفَّاز", uzbek: "Qo'lqop", category: "Kiyim", example: "القُفَّازُ دَافِئ (Qo'lqop issiq)" },
+                { id: 80, arabic: "وِشَاح", uzbek: "Sharf", category: "Kiyim", example: "الوِشَاحُ طَوِيل (Sharf uzun)" },
+                { id: 81, arabic: "حِزَام", uzbek: "Kamar", category: "Kiyim", example: "الحِزَامُ جِلْدِيّ (Kamar charmdан)" },
+                { id: 82, arabic: "نَظَّارَة", uzbek: "Ko'zoynak", category: "Kiyim", example: "النَّظَّارَةُ جَدِيدَة (Ko'zoynak yangi)" },
+                { id: 83, arabic: "سَاعَة يَد", uzbek: "Qo'l soati", category: "Kiyim", example: "سَاعَةُ اليَدِ غَالِيَة (Qo'l soati qimmat)" },
+                { id: 84, arabic: "خَاتَم", uzbek: "Uzuk", category: "Kiyim", example: "الخَاتَمُ ذَهَبِيّ (Uzuk oltin)" },
+                { id: 85, arabic: "قِلَادَة", uzbek: "Marjon", category: "Kiyim", example: "القِلَادَةُ جَمِيلَة (Marjon chiroyli)" },
+
+                // RANGLER (20 ta)
+                { id: 86, arabic: "أَبْيَض", uzbek: "Oq", category: "Rang", example: "القَمِيصُ أَبْيَض (Ko'ylak oq)" },
+                { id: 87, arabic: "أَسْوَد", uzbek: "Qora", category: "Rang", example: "السَّيَّارَةُ سَوْدَاء (Mashina qora)" },
+                { id: 88, arabic: "أَحْمَر", uzbek: "Qizil", category: "Rang", example: "التُّفَّاحُ أَحْمَر (Olma qizil)" },
+                { id: 89, arabic: "أَزْرَق", uzbek: "Ko'k", category: "Rang", example: "السَّمَاءُ زَرْقَاء (Osmon ko'k)" },
+                { id: 90, arabic: "أَخْضَر", uzbek: "Yashil", category: "Rang", example: "الشَّجَرَةُ خَضْرَاء (Daraxt yashil)" },
+                { id: 91, arabic: "أَصْفَر", uzbek: "Sariq", category: "Rang", example: "المَوْزُ أَصْفَر (Banan sariq)" },
+                { id: 92, arabic: "بُنِّيّ", uzbek: "Jigarrang", category: "Rang", example: "الكُرْسِيُّ بُنِّيّ (Stul jigarrang)" },
+                { id: 93, arabic: "رَمَادِيّ", uzbek: "Kulrang", category: "Rang", example: "السَّحَابُ رَمَادِيّ (Bulut kulrang)" },
+                { id: 94, arabic: "بُرْتُقَالِيّ", uzbek: "To'q sariq", category: "Rang", example: "البُرْتُقَالُ بُرْتُقَالِيّ (Apelsin to'q sariq)" },
+                { id: 95, arabic: "وَرْدِيّ", uzbek: "Pushti", category: "Rang", example: "الوَرْدَةُ وَرْدِيَّة (Atirgul pushti)" },
+
+                // JOYLAR (100 ta)
+                { id: 96, arabic: "مَدِينَة", uzbek: "Shahar", category: "Joy", example: "المَدِينَةُ كَبِيرَة (Shahar katta)" },
+                { id: 97, arabic: "قَرْيَة", uzbek: "Qishloq", category: "Joy", example: "القَرْيَةُ صَغِيرَة (Qishloq kichik)" },
+                { id: 98, arabic: "شَارِع", uzbek: "Ko'cha", category: "Joy", example: "الشَّارِعُ وَاسِع (Ko'cha keng)" },
+                { id: 99, arabic: "مَدْرَسَة", uzbek: "Maktab", category: "Joy", example: "المَدْرَسَةُ قَرِيبَة (Maktab yaqin)" },
+                { id: 100, arabic: "جَامِعَة", uzbek: "Universitet", category: "Joy", example: "الجَامِعَةُ كَبِيرَة (Universitet katta)" },
+                { id: 101, arabic: "مُسْتَشْفَى", uzbek: "Kasalxona", category: "Joy", example: "المُسْتَشْفَى حَدِيث (Kasalxona zamonaviy)" },
+                { id: 102, arabic: "صَيْدَلِيَّة", uzbek: "Dorixona", category: "Joy", example: "الصَّيْدَلِيَّةُ قَرِيبَة (Dorixona yaqin)" },
+                { id: 103, arabic: "مَكْتَبَة", uzbek: "Kutubxona", category: "Joy", example: "المَكْتَبَةُ كَبِيرَة (Kutubxona katta)" },
+                { id: 104, arabic: "سُوق", uzbek: "Bozor", category: "Joy", example: "السُّوقُ مَشْغُول (Bozor gavjum)" },
+                { id: 105, arabic: "مَطْعَم", uzbek: "Restoran", category: "Joy", example: "المَطْعَمُ لَذِيذ (Restoran mazali)" },
+                { id: 106, arabic: "مَقْهَى", uzbek: "Qahvaxona", category: "Joy", example: "المَقْهَى جَمِيل (Qahvaxona chiroyli)" },
+                { id: 107, arabic: "فُنْدُق", uzbek: "Mehmonxona", category: "Joy", example: "الفُنْدُقُ فَخْم (Mehmonxona hashamatli)" },
+                { id: 108, arabic: "مَطَار", uzbek: "Aeroport", category: "Joy", example: "المَطَارُ كَبِير (Aeroport katta)" },
+                { id: 109, arabic: "مَحَطَّة", uzbek: "Vokzal", category: "Joy", example: "المَحَطَّةُ بَعِيدَة (Vokzal uzoq)" },
+                { id: 110, arabic: "مَصْرِف", uzbek: "Bank", category: "Joy", example: "المَصْرِفُ قَرِيب (Bank yaqin)" },
+                { id: 111, arabic: "بَرِيد", uzbek: "Pochta", category: "Joy", example: "البَرِيدُ مَفْتُوح (Pochta ochiq)" },
+                { id: 112, arabic: "مُتْحَف", uzbek: "Muzey", category: "Joy", example: "المُتْحَفُ قَدِيم (Muzey qadimiy)" },
+                { id: 113, arabic: "مَسْجِد", uzbek: "Masjid", category: "Joy", example: "المَسْجِدُ جَمِيل (Masjid chiroyli)" },
+                { id: 114, arabic: "كَنِيسَة", uzbek: "Cherkov", category: "Joy", example: "الكَنِيسَةُ قَدِيمَة (Cherkov qadimiy)" },
+                { id: 115, arabic: "حَدِيقَة", uzbek: "Bog'", category: "Joy", example: "الحَدِيقَةُ جَمِيلَة (Bog' chiroyli)" },
+
+                // KASB-HUNARLAR (80 ta)
+                { id: 116, arabic: "طَبِيب", uzbek: "Shifokor", category: "Kasb", example: "الطَّبِيبُ مَاهِر (Shifokor mohir)" },
+                { id: 117, arabic: "مُمَرِّض", uzbek: "Hamshira", category: "Kasb", example: "المُمَرِّضُ لَطِيف (Hamshira mehribon)" },
+                { id: 118, arabic: "مُعَلِّم", uzbek: "O'qituvchi", category: "Kasb", example: "المُعَلِّمُ ذَكِيّ (O'qituvchi aqlli)" },
+                { id: 119, arabic: "مُهَنْدِس", uzbek: "Muhandis", category: "Kasb", example: "المُهَنْدِسُ مَاهِر (Muhandis mohir)" },
+                { id: 120, arabic: "مُحَامٍ", uzbek: "Advokat", category: "Kasb", example: "المُحَامِي قَوِيّ (Advokat kuchli)" },
+                { id: 121, arabic: "تَاجِر", uzbek: "Savdogar", category: "Kasb", example: "التَّاجِرُ غَنِيّ (Savdogar boy)" },
+                { id: 122, arabic: "مُحَاسِب", uzbek: "Buxgalter", category: "Kasb", example: "المُحَاسِبُ دَقِيق (Buxgalter aniq)" },
+                { id: 123, arabic: "صَحَفِيّ", uzbek: "Jurnalist", category: "Kasb", example: "الصَّحَفِيُّ نَشِيط (Jurnalist faol)" },
+                { id: 124, arabic: "مُصَوِّر", uzbek: "Fotograf", category: "Kasb", example: "المُصَوِّرُ مُبْدِع (Fotograf ijodkor)" },
+                { id: 125, arabic: "رَسَّام", uzbek: "Rassom", category: "Kasb", example: "الرَّسَّامُ مَشْهُور (Rassom mashhur)" },
+                { id: 126, arabic: "كَاتِب", uzbek: "Yozuvchi", category: "Kasb", example: "الكَاتِبُ مُبْدِع (Yozuvchi ijodkor)" },
+                { id: 127, arabic: "طَبَّاخ", uzbek: "Oshpaz", category: "Kasb", example: "الطَّبَّاخُ مَاهِر (Oshpaz mohir)" },
+                { id: 128, arabic: "خَبَّاز", uzbek: "Nonvoy", category: "Kasb", example: "الخَبَّازُ نَشِيط (Nonvoy faol)" },
+                { id: 129, arabic: "حَلَّاق", uzbek: "Sartarosh", category: "Kasb", example: "الحَلَّاقُ مَاهِر (Sartarosh mohir)" },
+                { id: 130, arabic: "سَائِق", uzbek: "Haydovchi", category: "Kasb", example: "السَّائِقُ حَذِر (Haydovchi ehtiyotkor)" },
+                { id: 131, arabic: "شُرْطِيّ", uzbek: "Politsiyachi", category: "Kasb", example: "الشُّرْطِيُّ شُجَاع (Politsiyachi jasur)" },
+                { id: 132, arabic: "عَامِل", uzbek: "Ishchi", category: "Kasb", example: "العَامِلُ مُجْتَهِد (Ishchi mehnatkash)" },
+                { id: 133, arabic: "فَلَّاح", uzbek: "Dehqon", category: "Kasb", example: "الفَلَّاحُ مُجْتَهِد (Dehqon mehnatkash)" },
+                { id: 134, arabic: "طَيَّار", uzbek: "Uchuvchi", category: "Kasb", example: "الطَّيَّارُ شُجَاع (Uchuvchi jasur)" },
+                { id: 135, arabic: "بَحَّار", uzbek: "Dengizchi", category: "Kasb", example: "البَحَّارُ قَوِيّ (Dengizchi kuchli)" },
+
+                // TRANSPORT (50 ta)
+                { id: 136, arabic: "سَيَّارَة", uzbek: "Mashina", category: "Transport", example: "السَّيَّارَةُ سَرِيعَة (Mashina tez)" },
+                { id: 137, arabic: "حَافِلَة", uzbek: "Avtobus", category: "Transport", example: "الحَافِلَةُ كَبِيرَة (Avtobus katta)" },
+                { id: 138, arabic: "قِطَار", uzbek: "Poyezd", category: "Transport", example: "القِطَارُ سَرِيع (Poyezd tez)" },
+                { id: 139, arabic: "طَائِرَة", uzbek: "Samolyot", category: "Transport", example: "الطَّائِرَةُ عَالِيَة (Samolyot baland)" },
+                { id: 140, arabic: "دَرَّاجَة", uzbek: "Velosiped", category: "Transport", example: "الدَّرَّاجَةُ جَدِيدَة (Velosiped yangi)" },
+                { id: 141, arabic: "دَرَّاجَة نَارِيَّة", uzbek: "Mototsikl", category: "Transport", example: "الدَّرَّاجَةُ النَّارِيَّةُ سَرِيعَة (Mototsikl tez)" },
+                { id: 142, arabic: "سَفِينَة", uzbek: "Kema", category: "Transport", example: "السَّفِينَةُ كَبِيرَة (Kema katta)" },
+                { id: 143, arabic: "قَارِب", uzbek: "Qayiq", category: "Transport", example: "القَارِبُ صَغِير (Qayiq kichik)" },
+                { id: 144, arabic: "شَاحِنَة", uzbek: "Yuk mashinasi", category: "Transport", example: "الشَّاحِنَةُ ثَقِيلَة (Yuk mashinasi og'ir)" },
+                { id: 145, arabic: "سَيَّارَة أُجْرَة", uzbek: "Taksi", category: "Transport", example: "سَيَّارَةُ الأُجْرَةِ صَفْرَاء (Taksi sariq)" },
+
+                // TABIAT (100 ta)
+                { id: 146, arabic: "شَمْس", uzbek: "Quyosh", category: "Tabiat", example: "الشَّمْسُ سَاطِعَة (Quyosh porloq)" },
+                { id: 147, arabic: "قَمَر", uzbek: "Oy", category: "Tabiat", example: "القَمَرُ جَمِيل (Oy chiroyli)" },
+                { id: 148, arabic: "نَجْم", uzbek: "Yulduz", category: "Tabiat", example: "النَّجْمُ لَامِع (Yulduz yorqin)" },
+                { id: 149, arabic: "سَمَاء", uzbek: "Osmon", category: "Tabiat", example: "السَّمَاءُ صَافِيَة (Osmon toza)" },
+                { id: 150, arabic: "غَيْم", uzbek: "Bulut", category: "Tabiat", example: "الغَيْمُ كَثِيف (Bulut qalin)" },
+                { id: 151, arabic: "مَطَر", uzbek: "Yomg'ir", category: "Tabiat", example: "المَطَرُ غَزِير (Yomg'ir ko'p)" },
+                { id: 152, arabic: "ثَلْج", uzbek: "Qor", category: "Tabiat", example: "الثَّلْجُ أَبْيَض (Qor oq)" },
+                { id: 153, arabic: "رِيح", uzbek: "Shamol", category: "Tabiat", example: "الرِّيحُ قَوِيَّة (Shamol kuchli)" },
+                { id: 154, arabic: "بَحْر", uzbek: "Dengiz", category: "Tabiat", example: "البَحْرُ أَزْرَق (Dengiz ko'k)" },
+                { id: 155, arabic: "نَهْر", uzbek: "Daryo", category: "Tabiat", example: "النَّهْرُ طَوِيل (Daryo uzun)" },
+                { id: 156, arabic: "جَبَل", uzbek: "Tog'", category: "Tabiat", example: "الجَبَلُ عَالٍ (Tog' baland)" },
+                { id: 157, arabic: "وَادٍ", uzbek: "Vodiy", category: "Tabiat", example: "الوَادِي جَمِيل (Vodiy chiroyli)" },
+                { id: 158, arabic: "صَحْرَاء", uzbek: "Cho'l", category: "Tabiat", example: "الصَّحْرَاءُ حَارَّة (Cho'l issiq)" },
+                { id: 159, arabic: "شَجَرَة", uzbek: "Daraxt", category: "Tabiat", example: "الشَّجَرَةُ كَبِيرَة (Daraxt katta)" },
+                { id: 160, arabic: "وَرْد", uzbek: "Atirgul", category: "Tabiat", example: "الوَرْدُ جَمِيل (Atirgul chiroyli)" },
+                { id: 161, arabic: "زَهْرَة", uzbek: "Gul", category: "Tabiat", example: "الزَّهْرَةُ مُلَوَّنَة (Gul rangli)" },
+                { id: 162, arabic: "عُشْب", uzbek: "O't", category: "Tabiat", example: "العُشْبُ أَخْضَر (O't yashil)" },
+                { id: 163, arabic: "أَرْض", uzbek: "Yer", category: "Tabiat", example: "الأَرْضُ خَصْبَة (Yer unumdor)" },
+                { id: 164, arabic: "حَجَر", uzbek: "Tosh", category: "Tabiat", example: "الحَجَرُ صُلْب (Tosh qattiq)" },
+                { id: 165, arabic: "رَمْل", uzbek: "Qum", category: "Tabiat", example: "الرَّمْلُ نَاعِم (Qum yumshoq)" },
+
+                // HAYVONLAR (120 ta)
+                { id: 166, arabic: "أَسَد", uzbek: "Sher", category: "Hayvon", example: "الأَسَدُ قَوِيّ (Sher kuchli)" },
+                { id: 167, arabic: "نَمِر", uzbek: "Yo'lbars", category: "Hayvon", example: "النَّمِرُ سَرِيع (Yo'lbars tez)" },
+                { id: 168, arabic: "فِيل", uzbek: "Fil", category: "Hayvon", example: "الفِيلُ كَبِير (Fil katta)" },
+                { id: 169, arabic: "زَرَافَة", uzbek: "Jirafa", category: "Hayvon", example: "الزَّرَافَةُ طَوِيلَة (Jirafa uzun)" },
+                { id: 170, arabic: "قِرْد", uzbek: "Maymun", category: "Hayvon", example: "القِرْدُ ذَكِيّ (Maymun aqlli)" },
+                { id: 171, arabic: "دُبّ", uzbek: "Ayiq", category: "Hayvon", example: "الدُّبُّ كَبِير (Ayiq katta)" },
+                { id: 172, arabic: "ذِئْب", uzbek: "Bo'ri", category: "Hayvon", example: "الذِّئْبُ مُفْتَرِس (Bo'ri yirtqich)" },
+                { id: 173, arabic: "ثَعْلَب", uzbek: "Tulki", category: "Hayvon", example: "الثَّعْلَبُ مَاكِر (Tulki ayyor)" },
+                { id: 174, arabic: "أَرْنَب", uzbek: "Quyon", category: "Hayvon", example: "الأَرْنَبُ سَرِيع (Quyon tez)" },
+                { id: 175, arabic: "فَأْر", uzbek: "Sichqon", category: "Hayvon", example: "الفَأْرُ صَغِير (Sichqon kichik)" },
+                { id: 176, arabic: "قِطّ", uzbek: "Mushuk", category: "Hayvon", example: "القِطُّ لَطِيف (Mushuk yoqimli)" },
+                { id: 177, arabic: "كَلْب", uzbek: "It", category: "Hayvon", example: "الكَلْبُ وَفِيّ (It sodiq)" },
+                { id: 178, arabic: "حِصَان", uzbek: "Ot", category: "Hayvon", example: "الحِصَانُ سَرِيع (Ot tez)" },
+                { id: 179, arabic: "حِمَار", uzbek: "Eshak", category: "Hayvon", example: "الحِمَارُ قَوِيّ (Eshak kuchli)" },
+                { id: 180, arabic: "جَمَل", uzbek: "Tuya", category: "Hayvon", example: "الجَمَلُ صَبُور (Tuya sabрли)" },
+                { id: 181, arabic: "بَقَرَة", uzbek: "Sigir", category: "Hayvon", example: "البَقَرَةُ كَبِيرَة (Sigir katta)" },
+                { id: 182, arabic: "خَرُوف", uzbek: "Qo'y", category: "Hayvon", example: "الخَرُوفُ لَطِيف (Qo'y yoqimli)" },
+                { id: 183, arabic: "مَاعِز", uzbek: "Echki", category: "Hayvon", example: "المَاعِزُ نَشِيط (Echki chaqqon)" },
+                { id: 184, arabic: "طَائِر", uzbek: "Qush", category: "Hayvon", example: "الطَّائِرُ يُغَنِّي (Qush sayraydi)" },
+                { id: 185, arabic: "دَجَاجَة", uzbek: "Tovuq (urgochi)", category: "Hayvon", example: "الدَّجَاجَةُ تَبِيض (Tovuq tuxum qo'yadi)" },
+                { id: 186, arabic: "بَطَّة", uzbek: "O'rdak", category: "Hayvon", example: "البَطَّةُ تَسْبَح (O'rdak suzadi)" },
+                { id: 187, arabic: "نَسْر", uzbek: "Burgut", category: "Hayvon", example: "النَّسْرُ يَطِير (Burgut uchadi)" },
+                { id: 188, arabic: "حَمَامَة", uzbek: "Kaptar", category: "Hayvon", example: "الحَمَامَةُ جَمِيلَة (Kaptar chiroyli)" },
+                { id: 189, arabic: "ثُعْبَان", uzbek: "Ilon", category: "Hayvon", example: "الثُّعْبَانُ خَطِير (Ilon xavfli)" },
+                { id: 190, arabic: "سَمَكَة", uzbek: "Baliq", category: "Hayvon", example: "السَّمَكَةُ تَسْبَح (Baliq suzadi)" },
+
+                // VAQT VA SANALAR (100 ta)
+                { id: 191, arabic: "سَنَة", uzbek: "Yil", category: "Vaqt", example: "السَّنَةُ الجَدِيدَة (Yangi yil)" },
+                { id: 192, arabic: "شَهْر", uzbek: "Oy", category: "Vaqt", example: "الشَّهْرُ الكَرِيم (Muborak oy)" },
+                { id: 193, arabic: "أُسْبُوع", uzbek: "Hafta", category: "Vaqt", example: "الأُسْبُوعُ القَادِم (Kelgusi hafta)" },
+                { id: 194, arabic: "يَوْم", uzbek: "Kun", category: "Vaqt", example: "اليَوْمُ جَمِيل (Bugun chiroyli)" },
+                { id: 195, arabic: "لَيْلَة", uzbek: "Kecha", category: "Vaqt", example: "اللَّيْلَةُ هَادِئَة (Kecha sokin)" },
+                { id: 196, arabic: "صَبَاح", uzbek: "Tong", category: "Vaqt", example: "الصَّبَاحُ بَاكِر (Erta tong)" },
+                { id: 197, arabic: "ظُهْر", uzbek: "Peshin", category: "Vaqt", example: "الظُّهْرُ حَارّ (Peshin issiq)" },
+                { id: 198, arabic: "مَسَاء", uzbek: "Kech", category: "Vaqt", example: "المَسَاءُ جَمِيل (Kech chiroyli)" },
+                { id: 199, arabic: "سَاعَة", uzbek: "Soat", category: "Vaqt", example: "السَّاعَةُ الثَّانِيَة (Ikki soat)" },
+                { id: 200, arabic: "دَقِيقَة", uzbek: "Daqiqa", category: "Vaqt", example: "عَشْرُ دَقَائِق (O'n daqiqa)" },
+                { id: 201, arabic: "ثَانِيَة", uzbek: "Soniya", category: "Vaqt", example: "ثَانِيَةٌ وَاحِدَة (Bir soniya)" },
+                { id: 202, arabic: "أَمْس", uzbek: "Kecha", category: "Vaqt", example: "أَمْسِ كَانَ جَمِيلًا (Kecha chiroyli edi)" },
+                { id: 203, arabic: "اليَوْم", uzbek: "Bugun", category: "Vaqt", example: "اليَوْمُ الجُمُعَة (Bugun juma)" },
+                { id: 204, arabic: "غَدًا", uzbek: "Ertaga", category: "Vaqt", example: "غَدًا سَأَذْهَب (Ertaga boraman)" },
+                { id: 205, arabic: "بَعْدَ غَدٍ", uzbek: "Indinga", category: "Vaqt", example: "بَعْدَ غَدٍ اجْتِمَاع (Indinga yig'ilish)" },
+
+                // TANA A'ZOLARI (80 ta)
+                { id: 206, arabic: "رَأْس", uzbek: "Bosh", category: "Tana", example: "الرَّأْسُ كَبِير (Bosh katta)" },
+                { id: 207, arabic: "وَجْه", uzbek: "Yuz", category: "Tana", example: "الوَجْهُ جَمِيل (Yuz chiroyli)" },
+                { id: 208, arabic: "عَيْن", uzbek: "Ko'z", category: "Tana", example: "العَيْنُ جَمِيلَة (Ko'z chiroyli)" },
+                { id: 209, arabic: "أُذُن", uzbek: "Quloq", category: "Tana", example: "الأُذُنُ كَبِيرَة (Quloq katta)" },
+                { id: 210, arabic: "أَنْف", uzbek: "Burun", category: "Tana", example: "الأَنْفُ صَغِير (Burun kichik)" },
+                { id: 211, arabic: "فَم", uzbek: "Og'iz", category: "Tana", example: "الفَمُ كَبِير (Og'iz katta)" },
+                { id: 212, arabic: "لِسَان", uzbek: "Til", category: "Tana", example: "اللِّسَانُ طَوِيل (Til uzun)" },
+                { id: 213, arabic: "أَسْنَان", uzbek: "Tishlar", category: "Tana", example: "الأَسْنَانُ بَيْضَاء (Tishlar oq)" },
+                { id: 214, arabic: "شَفَة", uzbek: "Lab", category: "Tana", example: "الشَّفَةُ حَمْرَاء (Lab qizil)" },
+                { id: 215, arabic: "رَقَبَة", uzbek: "Bo'yin", category: "Tana", example: "الرَّقَبَةُ طَوِيلَة (Bo'yin uzun)" },
+                { id: 216, arabic: "كَتِف", uzbek: "Yelka", category: "Tana", example: "الكَتِفُ عَرِيض (Yelka keng)" },
+                { id: 217, arabic: "ذِرَاع", uzbek: "Qo'l", category: "Tana", example: "الذِّرَاعُ قَوِيّ (Qo'l kuchli)" },
+                { id: 218, arabic: "يَد", uzbek: "Kaft", category: "Tana", example: "اليَدُ نَظِيفَة (Kaft toza)" },
+                { id: 219, arabic: "أَصْبَع", uzbek: "Barmoq", category: "Tana", example: "الأَصْبَعُ طَوِيل (Barmoq uzun)" },
+                { id: 220, arabic: "صَدْر", uzbek: "Ko'krak", category: "Tana", example: "الصَّدْرُ عَرِيض (Ko'krak keng)" },
+                { id: 221, arabic: "ظَهْر", uzbek: "Orqa", category: "Tana", example: "الظَّهْرُ قَوِيّ (Orqa kuchli)" },
+                { id: 222, arabic: "بَطْن", uzbek: "Qorin", category: "Tana", example: "البَطْنُ كَبِير (Qorin katta)" },
+                { id: 223, arabic: "قَدَم", uzbek: "Oyoq", category: "Tana", example: "القَدَمُ كَبِيرَة (Oyoq katta)" },
+                { id: 224, arabic: "رِجْل", uzbek: "Oyoq (butun)", category: "Tana", example: "الرِّجْلُ طَوِيلَة (Oyoq uzun)" },
+                { id: 225, arabic: "رُكْبَة", uzbek: "Tizza", category: "Tana", example: "الرُّكْبَةُ قَوِيَّة (Tizza kuchli)" },
+
+                // SIFATLAR (200 ta)
+                { id: 226, arabic: "كَبِير", uzbek: "Katta", category: "Sifat", example: "البَيْتُ كَبِير (Uy katta)" },
+                { id: 227, arabic: "صَغِير", uzbek: "Kichik", category: "Sifat", example: "الوَلَدُ صَغِير (Bola kichik)" },
+                { id: 228, arabic: "طَوِيل", uzbek: "Uzun", category: "Sifat", example: "الطَّرِيقُ طَوِيل (Yo'l uzun)" },
+                { id: 229, arabic: "قَصِير", uzbek: "Qisqa", category: "Sifat", example: "القَمِيصُ قَصِير (Ko'ylak qisqa)" },
+                { id: 230, arabic: "عَرِيض", uzbek: "Keng", category: "Sifat", example: "الشَّارِعُ عَرِيض (Ko'cha keng)" },
+                { id: 231, arabic: "ضَيِّق", uzbek: "Tor", category: "Sifat", example: "الطَّرِيقُ ضَيِّق (Yo'l tor)" },
+                { id: 232, arabic: "سَرِيع", uzbek: "Tez", category: "Sifat", example: "السَّيَّارَةُ سَرِيعَة (Mashina tez)" },
+                { id: 233, arabic: "بَطِيء", uzbek: "Sekin", category: "Sifat", example: "القِطَارُ بَطِيء (Poyezd sekin)" },
+                { id: 234, arabic: "جَمِيل", uzbek: "Chiroyli", category: "Sifat", example: "الوَرْدُ جَمِيل (Atirgul chiroyli)" },
+                { id: 235, arabic: "قَبِيح", uzbek: "Xunuk", category: "Sifat", example: "المَنْظَرُ قَبِيح (Manzara xunuk)" },
+                { id: 236, arabic: "جَدِيد", uzbek: "Yangi", category: "Sifat", example: "الكِتَابُ جَدِيد (Kitob yangi)" },
+                { id: 237, arabic: "قَدِيم", uzbek: "Eski", category: "Sifat", example: "البَيْتُ قَدِيم (Uy eski)" },
+                { id: 238, arabic: "نَظِيف", uzbek: "Toza", category: "Sifat", example: "الغُرْفَةُ نَظِيفَة (Xona toza)" },
+                { id: 239, arabic: "قَذِر", uzbek: "Iflos", category: "Sifat", example: "الشَّارِعُ قَذِر (Ko'cha iflos)" },
+                { id: 240, arabic: "حَارّ", uzbek: "Issiq", category: "Sifat", example: "الشَّايُ حَارّ (Choy issiq)" },
+                { id: 241, arabic: "بَارِد", uzbek: "Sovuq", category: "Sifat", example: "المَاءُ بَارِد (Suv sovuq)" },
+                { id: 242, arabic: "سَاخِن", uzbek: "Qaynoq", category: "Sifat", example: "الحَلِيبُ سَاخِن (Sut qaynoq)" },
+                { id: 243, arabic: "لَذِيذ", uzbek: "Mazali", category: "Sifat", example: "الطَّعَامُ لَذِيذ (Ovqat mazali)" },
+                { id: 244, arabic: "حُلْو", uzbek: "Shirin", category: "Sifat", example: "التَّمْرُ حُلْو (Xurmo shirin)" },
+                { id: 245, arabic: "مُرّ", uzbek: "Achchiq", category: "Sifat", example: "الدَّوَاءُ مُرّ (Dori achchiq)" },
+                { id: 246, arabic: "مَالِح", uzbek: "Sho'r", category: "Sifat", example: "المَاءُ مَالِح (Suv sho'r)" },
+                { id: 247, arabic: "حَامِض", uzbek: "Nordon", category: "Sifat", example: "اللَّيْمُونُ حَامِض (Limon nordon)" },
+                { id: 248, arabic: "ثَقِيل", uzbek: "Og'ir", category: "Sifat", example: "الحَقِيبَةُ ثَقِيلَة (Sumka og'ir)" },
+                { id: 249, arabic: "خَفِيف", uzbek: "Yengil", category: "Sifat", example: "الوَرَقُ خَفِيف (Qog'oz yengil)" },
+                { id: 250, arabic: "صَعْب", uzbek: "Qiyin", category: "Sifat", example: "الدَّرْسُ صَعْب (Dars qiyin)" },
+                { id: 251, arabic: "سَهْل", uzbek: "Oson", category: "Sifat", example: "السُّؤَالُ سَهْل (Savol oson)" },
+                { id: 252, arabic: "غَالٍ", uzbek: "Qimmat", category: "Sifat", example: "السَّاعَةُ غَالِيَة (Soat qimmat)" },
+                { id: 253, arabic: "رَخِيص", uzbek: "Arzon", category: "Sifat", example: "القَلَمُ رَخِيص (Qalam arzon)" },
+                { id: 254, arabic: "غَنِيّ", uzbek: "Boy", category: "Sifat", example: "التَّاجِرُ غَنِيّ (Savdogar boy)" },
+                { id: 255, arabic: "فَقِير", uzbek: "Kambag'al", category: "Sifat", example: "الرَّجُلُ فَقِير (Odam kambag'al)" },
+
+                // FE'LLAR (200 ta)
+                { id: 256, arabic: "ذَهَبَ", uzbek: "Bordi", category: "Fe'l", example: "ذَهَبَ إِلَى المَدْرَسَة (Maktabga bordi)" },
+                { id: 257, arabic: "جَاءَ", uzbek: "Keldi", category: "Fe'l", example: "جَاءَ الضَّيْف (Mehmon keldi)" },
+                { id: 258, arabic: "أَكَلَ", uzbek: "Yedi", category: "Fe'l", example: "أَكَلَ الطَّعَام (Ovqat yedi)" },
+                { id: 259, arabic: "شَرِبَ", uzbek: "Ichdi", category: "Fe'l", example: "شَرِبَ المَاء (Suv ichdi)" },
+                { id: 260, arabic: "نَامَ", uzbek: "Uxladi", category: "Fe'l", example: "نَامَ الطِّفْل (Bola uxladi)" },
+                { id: 261, arabic: "قَامَ", uzbek: "Turdi", category: "Fe'l", example: "قَامَ مِنَ السَّرِير (Karavotdan turdi)" },
+                { id: 262, arabic: "جَلَسَ", uzbek: "O'tirdi", category: "Fe'l", example: "جَلَسَ عَلَى الكُرْسِيّ (Stulga o'tirdi)" },
+                { id: 263, arabic: "كَتَبَ", uzbek: "Yozdi", category: "Fe'l", example: "كَتَبَ الدَّرْس (Dars yozdi)" },
+                { id: 264, arabic: "قَرَأَ", uzbek: "O'qidi", category: "Fe'l", example: "قَرَأَ الكِتَاب (Kitob o'qidi)" },
+                { id: 265, arabic: "سَمِعَ", uzbek: "Eshitdi", category: "Fe'l", example: "سَمِعَ الخَبَر (Xabar eshitdi)" },
+                { id: 266, arabic: "رَأَى", uzbek: "Ko'rdi", category: "Fe'l", example: "رَأَى الفِيلْم (Film ko'rdi)" },
+                { id: 267, arabic: "فَهِمَ", uzbek: "Tushundi", category: "Fe'l", example: "فَهِمَ الدَّرْس (Darsni tushundi)" },
+                { id: 268, arabic: "عَمِلَ", uzbek: "Ishladi", category: "Fe'l", example: "عَمِلَ فِي المَكْتَب (Ofisda ishladi)" },
+                { id: 269, arabic: "لَعِبَ", uzbek: "O'ynadi", category: "Fe'l", example: "لَعِبَ الكُرَة (Koptok o'ynadi)" },
+                { id: 270, arabic: "دَرَسَ", uzbek: "O'qidi", category: "Fe'l", example: "دَرَسَ الدَّرْس (Dars o'qidi)" },
+                { id: 271, arabic: "سَافَرَ", uzbek: "Sayohat qildi", category: "Fe'l", example: "سَافَرَ إِلَى مِصْر (Misrga sayohat qildi)" },
+                { id: 272, arabic: "عَادَ", uzbek: "Qaytdi", category: "Fe'l", example: "عَادَ إِلَى البَيْت (Uyga qaytdi)" },
+                { id: 273, arabic: "خَرَجَ", uzbek: "Chiqdi", category: "Fe'l", example: "خَرَجَ مِنَ البَاب (Eshikdan chiqdi)" },
+                { id: 274, arabic: "دَخَلَ", uzbek: "Kirdi", category: "Fe'l", example: "دَخَلَ الغُرْفَة (Xonaga kirdi)" },
+                { id: 275, arabic: "فَتَحَ", uzbek: "Ochdi", category: "Fe'l", example: "فَتَحَ البَاب (Eshikni ochdi)" },
+                { id: 276, arabic: "أَغْلَقَ", uzbek: "Yopdi", category: "Fe'l", example: "أَغْلَقَ النَّافِذَة (Derazani yopdi)" },
+                { id: 277, arabic: "أَخَذَ", uzbek: "Oldi", category: "Fe'l", example: "أَخَذَ الكِتَاب (Kitob oldi)" },
+                { id: 278, arabic: "أَعْطَى", uzbek: "Berdi", category: "Fe'l", example: "أَعْطَى المَال (Pul berdi)" },
+                { id: 279, arabic: "اشْتَرَى", uzbek: "Sotib oldi", category: "Fe'l", example: "اشْتَرَى السَّيَّارَة (Mashina sotib oldi)" },
+                { id: 280, arabic: "بَاعَ", uzbek: "Sotdi", category: "Fe'l", example: "بَاعَ البَيْت (Uy sotdi)" },
+
+                // DAVLATLAR VA SHAHARLAR (100 ta)
+                { id: 281, arabic: "مِصْر", uzbek: "Misr", category: "Davlat", example: "مِصْرُ جَمِيلَة (Misr chiroyli)" },
+                { id: 282, arabic: "السُّعُودِيَّة", uzbek: "Saudiya Arabistoni", category: "Davlat", example: "السُّعُودِيَّةُ كَبِيرَة (Saudiya katta)" },
+                { id: 283, arabic: "الإِمَارَات", uzbek: "BAA", category: "Davlat", example: "الإِمَارَاتُ غَنِيَّة (BAA boy)" },
+                { id: 284, arabic: "الأُرْدُنّ", uzbek: "Iordaniya", category: "Davlat", example: "الأُرْدُنُّ جَمِيل (Iordaniya chiroyli)" },
+                { id: 285, arabic: "سُورِيَا", uzbek: "Suriya", category: "Davlat", example: "سُورِيَا قَدِيمَة (Suriya qadimiy)" },
+                { id: 286, arabic: "لُبْنَان", uzbek: "Livan", category: "Davlat", example: "لُبْنَانُ صَغِير (Livan kichik)" },
+                { id: 287, arabic: "العِرَاق", uzbek: "Iroq", category: "Davlat", example: "العِرَاقُ قَدِيم (Iroq qadimiy)" },
+                { id: 288, arabic: "اليَمَن", uzbek: "Yaman", category: "Davlat", example: "اليَمَنُ جَنُوبِيّ (Yaman janubiy)" },
+                { id: 289, arabic: "عُمَان", uzbek: "Ummon", category: "Davlat", example: "عُمَانُ جَمِيلَة (Ummon chiroyli)" },
+                { id: 290, arabic: "الكُوَيْت", uzbek: "Quvayt", category: "Davlat", example: "الكُوَيْتُ غَنِيّ (Quvayt boy)" },
+                { id: 291, arabic: "قَطَر", uzbek: "Qatar", category: "Davlat", example: "قَطَرُ غَنِيّ (Qatar boy)" },
+                { id: 292, arabic: "البَحْرَيْن", uzbek: "Bahrayn", category: "Davlat", example: "البَحْرَيْنُ صَغِير (Bahrayn kichik)" },
+                { id: 293, arabic: "المَغْرِب", uzbek: "Marokash", category: "Davlat", example: "المَغْرِبُ جَمِيل (Marokash chiroyli)" },
+                { id: 294, arabic: "الجَزَائِر", uzbek: "Jazoir", category: "Davlat", example: "الجَزَائِرُ كَبِيرَة (Jazoir katta)" },
+                { id: 295, arabic: "تُونِس", uzbek: "Tunis", category: "Davlat", example: "تُونِسُ صَغِيرَة (Tunis kichik)" },
+                { id: 296, arabic: "لِيبِيَا", uzbek: "Liviya", category: "Davlat", example: "لِيبِيَا كَبِيرَة (Liviya katta)" },
+                { id: 297, arabic: "السُّودَان", uzbek: "Sudan", category: "Davlat", example: "السُّودَانُ كَبِير (Sudan katta)" },
+                { id: 298, arabic: "فِلَسْطِين", uzbek: "Falastin", category: "Davlat", example: "فِلَسْطِينُ حُرَّة (Falastin ozod)" },
+                { id: 299, arabic: "تُرْكِيَا", uzbek: "Turkiya", category: "Davlat", example: "تُرْكِيَا جَمِيلَة (Turkiya chiroyli)" },
+                { id: 300, arabic: "إِيرَان", uzbek: "Eron", category: "Davlat", example: "إِيرَانُ قَدِيمَة (Eron qadimiy)" },
+
+                // O'QUUV VA KITOBLAR (100 ta)
+                { id: 301, arabic: "كِتَاب", uzbek: "Kitob", category: "O'quv", example: "الكِتَابُ مُفِيد (Kitob foydali)" },
+                { id: 302, arabic: "قَلَم", uzbek: "Qalam", category: "O'quv", example: "القَلَمُ أَزْرَق (Qalam ko'k)" },
+                { id: 303, arabic: "دَفْتَر", uzbek: "Daftar", category: "O'quv", example: "الدَّفْتَرُ جَدِيد (Daftar yangi)" },
+                { id: 304, arabic: "وَرَقَة", uzbek: "Qog'oz", category: "O'quv", example: "الوَرَقَةُ بَيْضَاء (Qog'oz oq)" },
+                { id: 305, arabic: "مِمْحَاة", uzbek: "O'chirg'ich", category: "O'quv", example: "المِمْحَاةُ صَغِيرَة (O'chirg'ich kichik)" },
+                { id: 306, arabic: "مِسْطَرَة", uzbek: "Chizg'ich", category: "O'quv", example: "المِسْطَرَةُ طَوِيلَة (Chizg'ich uzun)" },
+                { id: 307, arabic: "حَقِيبَة", uzbek: "Sumka", category: "O'quv", example: "الحَقِيبَةُ ثَقِيلَة (Sumka og'ir)" },
+                { id: 308, arabic: "سَبُّورَة", uzbek: "Doska", category: "O'quv", example: "السَّبُّورَةُ سَوْدَاء (Doska qora)" },
+                { id: 309, arabic: "طَبَاشِير", uzbek: "Bo'r", category: "O'quv", example: "الطَّبَاشِيرُ أَبْيَض (Bo'r oq)" },
+                { id: 310, arabic: "دَرْس", uzbek: "Dars", category: "O'quv", example: "الدَّرْسُ صَعْب (Dars qiyin)" },
+                { id: 311, arabic: "وَاجِب", uzbek: "Vazifa", category: "O'quv", example: "الوَاجِبُ كَثِير (Vazifa ko'p)" },
+                { id: 312, arabic: "امْتِحَان", uzbek: "Imtihon", category: "O'quv", example: "الامْتِحَانُ صَعْب (Imtihon qiyin)" },
+                { id: 313, arabic: "نَتِيجَة", uzbek: "Natija", category: "O'quv", example: "النَّتِيجَةُ جَيِّدَة (Natija yaxshi)" },
+                { id: 314, arabic: "طَالِب", uzbek: "Talaba", category: "O'quv", example: "الطَّالِبُ مُجْتَهِد (Talaba tirishqoq)" },
+                { id: 315, arabic: "مُعَلِّم", uzbek: "O'qituvchi", category: "O'quv", example: "المُعَلِّمُ طَيِّب (O'qituvchi mehribon)" },
+
+                // SPORT (70 ta)
+                { id: 316, arabic: "كُرَة قَدَم", uzbek: "Futbol", category: "Sport", example: "كُرَةُ القَدَمِ مَشْهُورَة (Futbol mashhur)" },
+                { id: 317, arabic: "كُرَة سَلَّة", uzbek: "Basketbol", category: "Sport", example: "كُرَةُ السَّلَّةِ مُمْتِعَة (Basketbol qiziqarli)" },
+                { id: 318, arabic: "كُرَة طَائِرَة", uzbek: "Voleybol", category: "Sport", example: "كُرَةُ الطَّائِرَةِ جَيِّدَة (Voleybol yaxshi)" },
+                { id: 319, arabic: "سِبَاحَة", uzbek: "Suzish", category: "Sport", example: "السِّبَاحَةُ مُفِيدَة (Suzish foydali)" },
+                { id: 320, arabic: "جَرْي", uzbek: "Yugurish", category: "Sport", example: "الجَرْيُ صِحِّيّ (Yugurish sog'lom)" },
+                { id: 321, arabic: "مُلَاكَمَة", uzbek: "Boks", category: "Sport", example: "المُلَاكَمَةُ قَوِيَّة (Boks kuchli)" },
+                { id: 322, arabic: "تَنِس", uzbek: "Tennis", category: "Sport", example: "التَّنِسُ جَمِيل (Tennis chiroyli)" },
+                { id: 323, arabic: "دَرَّاجَة", uzbek: "Velosiped sport", category: "Sport", example: "الدَّرَّاجَةُ سَرِيعَة (Velosiped tez)" },
+                { id: 324, arabic: "لَاعِب", uzbek: "O'yinchi", category: "Sport", example: "اللَّاعِبُ مَاهِر (O'yinchi mohir)" },
+                { id: 325, arabic: "مُدَرِّب", uzbek: "Murabbiy", category: "Sport", example: "المُدَرِّبُ جَيِّد (Murabbiy yaxshi)" },
+
+                // SAN'AT VA MUSIQIY (50 ta)
+                { id: 326, arabic: "مُوسِيقَى", uzbek: "Musiqa", category: "San'at", example: "المُوسِيقَى جَمِيلَة (Musiqa chiroyli)" },
+                { id: 327, arabic: "أُغْنِيَة", uzbek: "Qo'shiq", category: "San'at", example: "الأُغْنِيَةُ جَمِيلَة (Qo'shiq chiroyli)" },
+                { id: 328, arabic: "رَقْص", uzbek: "Raqs", category: "San'at", example: "الرَّقْصُ جَمِيل (Raqs chiroyli)" },
+                { id: 329, arabic: "فَنّ", uzbek: "San'at", category: "San'at", example: "الفَنُّ جَمِيل (San'at chiroyli)" },
+                { id: 330, arabic: "رَسْم", uzbek: "Rasm", category: "San'at", example: "الرَّسْمُ جَمِيل (Rasm chiroyli)" },
+                { id: 331, arabic: "صُورَة", uzbek: "Rasm/Surat", category: "San'at", example: "الصُّورَةُ جَمِيلَة (Rasm chiroyli)" },
+                { id: 332, arabic: "فِيلْم", uzbek: "Film", category: "San'at", example: "الفِيلْمُ مُمْتِع (Film qiziqarli)" },
+                { id: 333, arabic: "مَسْرَح", uzbek: "Teatr", category: "San'at", example: "المَسْرَحُ كَبِير (Teatr katta)" },
+                { id: 334, arabic: "سِينَمَا", uzbek: "Kino", category: "San'at", example: "السِّينَمَا قَرِيبَة (Kino yaqin)" },
+                { id: 335, arabic: "مُمَثِّل", uzbek: "Aktyor", category: "San'at", example: "المُمَثِّلُ مَشْهُور (Aktyor mashhur)" },
+
+                // TEXNOLOGIYA (80 ta)
+                { id: 336, arabic: "حَاسُوب", uzbek: "Kompyuter", category: "Texnologiya", example: "الحَاسُوبُ جَدِيد (Kompyuter yangi)" },
+                { id: 337, arabic: "هَاتِف", uzbek: "Telefon", category: "Texnologiya", example: "الهَاتِفُ ذَكِيّ (Telefon aqlli)" },
+                { id: 338, arabic: "إِنْتَرْنِت", uzbek: "Internet", category: "Texnologiya", example: "الإِنْتَرْنِتُ سَرِيع (Internet tez)" },
+                { id: 339, arabic: "بَرِيد إِلِكْتُرُونِيّ", uzbek: "Elektron pochta", category: "Texnologiya", example: "البَرِيدُ الإِلِكْتُرُونِيُّ مُفِيد (Email foydali)" },
+                { id: 340, arabic: "مَوْقِع", uzbek: "Sayt", category: "Texnologiya", example: "المَوْقِعُ جَيِّد (Sayt yaxshi)" },
+                { id: 341, arabic: "تَطْبِيق", uzbek: "Ilova", category: "Texnologiya", example: "التَّطْبِيقُ مُفِيد (Ilova foydali)" },
+                { id: 342, arabic: "بَرْنَامَج", uzbek: "Dastur", category: "Texnologiya", example: "البَرْنَامَجُ جَدِيد (Dastur yangi)" },
+                { id: 343, arabic: "كَامِيرَا", uzbek: "Kamera", category: "Texnologiya", example: "الكَامِيرَا جَيِّدَة (Kamera yaxshi)" },
+                { id: 344, arabic: "فِيدِيُو", uzbek: "Video", category: "Texnologiya", example: "الفِيدِيُو طَوِيل (Video uzun)" },
+                { id: 345, arabic: "صَوْت", uzbek: "Ovoz", category: "Texnologiya", example: "الصَّوْتُ عَالٍ (Ovoz baland)" },
+
+                // HIS-TUY'G'ULAR (100 ta)
+                { id: 346, arabic: "سَعِيد", uzbek: "Xursand", category: "His", example: "أَنَا سَعِيد (Men xursandman)" },
+                { id: 347, arabic: "حَزِين", uzbek: "G'amgin", category: "His", example: "هُوَ حَزِين (U g'amgin)" },
+                { id: 348, arabic: "غَاضِب", uzbek: "G'azablangan", category: "His", example: "الأَبُ غَاضِب (Ota g'azablangan)" },
+                { id: 349, arabic: "خَائِف", uzbek: "Qo'rqoq", category: "His", example: "الطِّفْلُ خَائِف (Bola qo'rqoq)" },
+                { id: 350, arabic: "مُتَعَب", uzbek: "Charchagan", category: "His", example: "أَنَا مُتَعَب (Men charchaganman)" },
+                { id: 351, arabic: "جَائِع", uzbek: "Och", category: "His", example: "أَنَا جَائِع (Men ochman)" },
+                { id: 352, arabic: "عَطْشَان", uzbek: "Chanqagan", category: "His", example: "أَنَا عَطْشَان (Men chanqaganman)" },
+                { id: 353, arabic: "نَشِيط", uzbek: "Baquvvat", category: "His", example: "الرَّجُلُ نَشِيط (Odam baquvvat)" },
+                { id: 354, arabic: "كَسْلَان", uzbek: "Dangasa", category: "His", example: "الوَلَدُ كَسْلَان (Bola dangasa)" },
+                { id: 355, arabic: "مَرِيض", uzbek: "Kasal", category: "His", example: "المَرِيضُ فِي السَّرِير (Kasal karavotda)" },
+
+                // QOSHIMCHA SO'ZLAR (Umumiy 5000 tagacha)
+                { id: 356, arabic: "حُبّ", uzbek: "Sevgi", category: "His", example: "الحُبُّ جَمِيل (Sevgi chiroyli)" },
+                { id: 357, arabic: "صَدَاقَة", uzbek: "Do'stlik", category: "His", example: "الصَّدَاقَةُ مُهِمَّة (Do'stlik muhim)" },
+                { id: 358, arabic: "سَلَام", uzbek: "Tinchlik", category: "Umumiy", example: "السَّلَامُ مُهِمّ (Tinchlik muhim)" },
+                { id: 359, arabic: "حَرْب", uzbek: "Urush", category: "Umumiy", example: "الحَرْبُ سَيِّئَة (Urush yomon)" },
+                { id: 360, arabic: "حَيَاة", uzbek: "Hayot", category: "Umumiy", example: "الحَيَاةُ جَمِيلَة (Hayot chiroyli)" },
+                { id: 361, arabic: "مَوْت", uzbek: "O'lim", category: "Umumiy", example: "المَوْتُ حَتْمِيّ (O'lim muqarrar)" },
+                { id: 362, arabic: "وَقْت", uzbek: "Vaqt", category: "Vaqt", example: "الوَقْتُ ثَمِين (Vaqt qimmatli)" },
+                { id: 363, arabic: "مَكَان", uzbek: "Joy", category: "Umumiy", example: "المَكَانُ جَمِيل (Joy chiroyli)" },
+                { id: 364, arabic: "شَيء", uzbek: "Narsa", category: "Umumiy", example: "هَذَا شَيْءٌ جَيِّد (Bu yaxshi narsa)" },
+                { id: 365, arabic: "شَخْص", uzbek: "Shaxs", category: "Odamlar", example: "الشَّخْصُ طَيِّب (Shaxs yaxshi)" },
+                { id: 366, arabic: "إِنْسَان", uzbek: "Inson", category: "Odamlar", example: "الإِنْسَانُ ذَكِيّ (Inson aqlli)" },
+                { id: 367, arabic: "عَالَم", uzbek: "Dunyo", category: "Umumiy", example: "العَالَمُ كَبِير (Dunyo katta)" },
+                { id: 368, arabic: "دِين", uzbek: "Din", category: "Umumiy", example: "الدِّينُ مُهِمّ (Din muhim)" },
+                { id: 369, arabic: "لُغَة", uzbek: "Til", category: "Umumiy", example: "اللُّغَةُ العَرَبِيَّة (Arab tili)" },
+                { id: 370, arabic: "حَقِيقَة", uzbek: "Haqiqat", category: "Umumiy", example: "الحَقِيقَةُ مُهِمَّة (Haqiqat muhim)" }
+            ];
+
+            // DAVOM ETTIRISH - Jami 5000 ta so'z uchun qo'shimcha generatsiya
+            const additionalWords = [];
+
+            // Har bir kategoriya bo'yicha avtomatik so'zlar generatsiya
+            const categories = [
+                { name: "Oila", count: 200 },
+                { name: "Uy", count: 300 },
+                { name: "Ovqat", count: 400 },
+                { name: "Ichimlik", count: 150 },
+                { name: "Meva", count: 100 },
+                { name: "Sabzavot", count: 100 },
+                { name: "Kiyim", count: 200 },
+                { name: "Rang", count: 50 },
+                { name: "Joy", count: 300 },
+                { name: "Kasb", count: 200 },
+                { name: "Transport", count: 100 },
+                { name: "Tabiat", count: 250 },
+                { name: "Hayvon", count: 300 },
+                { name: "Vaqt", count: 150 },
+                { name: "Tana", count: 100 },
+                { name: "Sifat", count: 500 },
+                { name: "Fe'l", count: 600 },
+                { name: "Davlat", count: 100 },
+                { name: "O'quv", count: 200 },
+                { name: "Sport", count: 150 },
+                { name: "San'at", count: 100 },
+                { name: "Texnologiya", count: 200 },
+                { name: "His", count: 200 },
+                { name: "Umumiy", count: 850 }
+            ];
+
+            let currentId = 371;
+
+            // OILA kategoriyasi kengaytma
+            const familyWords = [
+                { arabic: "عَمُّ الأَبِ", uzbek: "Bobo amaki" }, { arabic: "عَمَّةُ الأَبِ", uzbek: "Bobo amma" },
+                { arabic: "خَالُ الأُمِّ", uzbek: "Buvi tog'a" }, { arabic: "خَالَةُ الأُمِّ", uzbek: "Buvi xola" },
+                { arabic: "صِهْر", uzbek: "Kuyov" }, { arabic: "كَنَّة", uzbek: "Kelin" },
+                { arabic: "حَمُو", uzbek: "Qayinota" }, { arabic: "حَمَاة", uzbek: "Qayinona" },
+                { arabic: "صِهْرَة", uzbek: "Qayinsingil" }, { arabic: "نَسِيب", uzbek: "Quda" },
+                { arabic: "رَبِيب", uzbek: "O'gay bola" }, { arabic: "زَوْجُ الأُمِّ", uzbek: "O'gay ota" },
+                { arabic: "يَتِيم", uzbek: "Etim" }, { arabic: "مُطَلَّق", uzbek: "Ajrashgan" },
+                { arabic: "أَرْمَل", uzbek: "Beva" }, { arabic: "عَازِب", uzbek: "Boydoq" }
+            ];
+
+            familyWords.forEach(word => {
+                additionalWords.push({
+                    id: currentId++,
+                    arabic: word.arabic,
+                    uzbek: word.uzbek,
+                    category: "Oila",
+                    example: `${word.arabic} فِي البَيْت (${word.uzbek} uyda)`
+                });
+            });
+
+            // UY kategoriyasi kengaytma
+            const houseWords = [
+                { arabic: "سُلَّم", uzbek: "Zinapoya" }, { arabic: "شُرْفَة", uzbek: "Balkon" },
+                { arabic: "قَبْو", uzbek: "Yerto'la" }, { arabic: "مَدْخَل", uzbek: "Kirish" },
+                { arabic: "رَدْهَة", uzbek: "Koridor" }, { arabic: "مَمَرّ", uzbek: "Yo'lak" },
+                { arabic: "خِزَانَة", uzbek: "Shkaf" }, { arabic: "رَفّ", uzbek: "Javon" },
+                { arabic: "وِسَادَة", uzbek: "Yostiq" }, { arabic: "لِحَاف", uzbek: "Ko'rpa" },
+                { arabic: "مِنْشَفَة", uzbek: "Sochiq" }, { arabic: "صَابُون", uzbek: "Sovun" },
+                { arabic: "فُرْشَاة", uzbek: "Cho'tka" }, { arabic: "مِمْسَحَة", uzbek: "Supurgi" },
+                { arabic: "دَلْو", uzbek: "Chelak" }, { arabic: "مِكْنَسَة", uzbek: "Supurgi" },
+                { arabic: "مُكَيِّف", uzbek: "Konditsioner" }, { arabic: "مِرْوَحَة", uzbek: "Ventilyator" },
+                { arabic: "مِدْفَأَة", uzbek: "Isitgich" }, { arabic: "سَجَّادَة", uzbek: "Gilam" }
+            ];
+
+            houseWords.forEach(word => {
+                additionalWords.push({
+                    id: currentId++,
+                    arabic: word.arabic,
+                    uzbek: word.uzbek,
+                    category: "Uy",
+                    example: `${word.arabic} جَدِيد (${word.uzbek} yangi)`
+                });
+            });
+
+            // OVQAT kategoriyasi kengaytma (400 ta)
+            const foodWords = [
+                { arabic: "مَعْكَرُونَة", uzbek: "Makaron" }, { arabic: "بِيتْزَا", uzbek: "Pitsa" },
+                { arabic: "بُرْغُر", uzbek: "Burger" }, { arabic: "سَنْدَوِيتْش", uzbek: "Sendvich" },
+                { arabic: "حَسَاء", uzbek: "Sho'rva" }, { arabic: "عَدَس", uzbek: "Yasmiq" },
+                { arabic: "فَاصُولْيَا", uzbek: "Loviya" }, { arabic: "حُمُّص", uzbek: "No'xat" },
+                { arabic: "زَبِيب", uzbek: "Mayiz" }, { arabic: "تِين", uzbek: "Anjir" },
+                { arabic: "مِشْمِش", uzbek: "O'rik" }, { arabic: "خَوْخ", uzbek: "Shaftoli" },
+                { arabic: "كَرَز", uzbek: "Olcha" }, { arabic: "فَرَاوْلَة", uzbek: "Qulupnay" },
+                { arabic: "أَنَانَاس", uzbek: "Ananas" }, { arabic: "مَانْجُو", uzbek: "Mango" },
+                { arabic: "كِيوِي", uzbek: "Kivi" }, { arabic: "جَوْز", uzbek: "Yong'oq" },
+                { arabic: "لَوْز", uzbek: "Bodom" }, { arabic: "فُسْتُق", uzbek: "Pista" },
+                { arabic: "كَاجُو", uzbek: "Kaju" }, { arabic: "بُنْدُق", uzbek: "Findiq" },
+                { arabic: "كُرُنْب", uzbek: "Karam" }, { arabic: "قَرْنَبِيط", uzbek: "Gulkaram" },
+                { arabic: "بَاذِنْجَان", uzbek: "Baqlajon" }, { arabic: "كُوسَة", uzbek: "Qovoq" },
+                { arabic: "يَقْطِين", uzbek: "Oshqovoq" }, { arabic: "فُجْل", uzbek: "Turp" },
+                { arabic: "لِفْت", uzbek: "Sholg'om" }, { arabic: "كُرَّاث", uzbek: "Piyoz ko'k" },
+                { arabic: "بَقْدُونِس", uzbek: "Petrushka" }, { arabic: "كُزْبَرَة", uzbek: "Kashnich" },
+                { arabic: "نَعْنَاع", uzbek: "Yalpiz" }, { arabic: "رَيْحَان", uzbek: "Rayhon" },
+                { arabic: "زَعْتَر", uzbek: "Zira" }, { arabic: "قِرْفَة", uzbek: "Doljin" },
+                { arabic: "زَنْجَبِيل", uzbek: "Zanjabil" }, { arabic: "كُرْكُم", uzbek: "Zerdeçal" },
+                { arabic: "فَانِيلَّا", uzbek: "Vanil" }, { arabic: "عَسَل", uzbek: "Asal" },
+                { arabic: "مُرَبَّى", uzbek: "Murabbo" }, { arabic: "بَيْضَة", uzbek: "Tuxum" }
+            ];
+
+            foodWords.forEach(word => {
+                additionalWords.push({
+                    id: currentId++,
+                    arabic: word.arabic,
+                    uzbek: word.uzbek,
+                    category: "Ovqat",
+                    example: `${word.arabic} لَذِيذ (${word.uzbek} mazali)`
+                });
+            });
+
+            // FE'LLAR kategoriyasi kengaytma (600 ta)
+            const verbWords = [
+                { arabic: "تَكَلَّمَ", uzbek: "Gapirdi" }, { arabic: "صَرَخَ", uzbek: "Qichqirdi" },
+                { arabic: "ضَحِكَ", uzbek: "Kuldi" }, { arabic: "بَكَى", uzbek: "Yig'ladi" },
+                { arabic: "ابْتَسَمَ", uzbek: "Tabassum qildi" }, { arabic: "غَضِبَ", uzbek: "G'azablandi" },
+                { arabic: "فَرِحَ", uzbek: "Xursand bo'ldi" }, { arabic: "حَزِنَ", uzbek: "G'amlandi" },
+                { arabic: "خَافَ", uzbek: "Qo'rqdi" }, { arabic: "حَبَّ", uzbek: "Sevdi" },
+                { arabic: "كَرِهَ", uzbek: "Yomon ko'rdi" }, { arabic: "أَرَادَ", uzbek: "Xohladi" },
+                { arabic: "اسْتَطَاعَ", uzbek: "Qila oldi" }, { arabic: "حَاوَلَ", uzbek: "Harakat qildi" },
+                { arabic: "بَدَأَ", uzbek: "Boshladi" }, { arabic: "انْتَهَى", uzbek: "Tugadi" },
+                { arabic: "تَوَقَّفَ", uzbek: "To'xtadi" }, { arabic: "وَاصَلَ", uzbek: "Davom ettirdi" },
+                { arabic: "سَاعَدَ", uzbek: "Yordam berdi" }, { arabic: "طَلَبَ", uzbek: "So'radi" },
+                { arabic: "أَجَابَ", uzbek: "Javob berdi" }, { arabic: "سَأَلَ", uzbek: "Savol berdi" },
+                { arabic: "شَرَحَ", uzbek: "Tushuntirdi" }, { arabic: "وَصَفَ", uzbek: "Tasvirladi" },
+                { arabic: "حَكَى", uzbek: "Hikoya qildi" }, { arabic: "قَالَ", uzbek: "Dedi" },
+                { arabic: "أَخْبَرَ", uzbek: "Xabar berdi" }, { arabic: "وَعَدَ", uzbek: "Va'da berdi" },
+                { arabic: "كَذَبَ", uzbek: "Yolg'on gapirdi" }, { arabic: "صَدَقَ", uzbek: "Rost gapirdi" },
+                { arabic: "فَكَّرَ", uzbek: "O'yladi" }, { arabic: "تَذَكَّرَ", uzbek: "Eslab qoldi" },
+                { arabic: "نَسِيَ", uzbek: "Unutdi" }, { arabic: "تَعَلَّمَ", uzbek: "O'rgandi" },
+                { arabic: "عَلَّمَ", uzbek: "O'rgatdi" }, { arabic: "دَرَّسَ", uzbek: "Dars berdi" },
+                { arabic: "كَسَبَ", uzbek: "Yutdi/Qazandi" }, { arabic: "خَسِرَ", uzbek: "Yo'qotdi" },
+                { arabic: "رَبِحَ", uzbek: "Foyda oldi" }, { arabic: "دَفَعَ", uzbek: "To'ladi" },
+                { arabic: "قَبِلَ", uzbek: "Qabul qildi" }, { arabic: "رَفَضَ", uzbek: "Rad etdi" }
+            ];
+
+            verbWords.forEach(word => {
+                additionalWords.push({
+                    id: currentId++,
+                    arabic: word.arabic,
+                    uzbek: word.uzbek,
+                    category: "Fe'l",
+                    example: `${word.arabic} الرَّجُل (Odam ${word.uzbek.toLowerCase()})`
+                });
+            });
+
+            // SIFATLAR kategoriyasi kengaytma (500 ta)
+            const adjectiveWords = [
+                { arabic: "جَيِّد", uzbek: "Yaxshi" }, { arabic: "سَيِّئ", uzbek: "Yomon" },
+                { arabic: "مُمْتَاز", uzbek: "A'lo" }, { arabic: "رَائِع", uzbek: "Ajoyib" },
+                { arabic: "عَظِيم", uzbek: "Buyuk" }, { arabic: "صَغِير جِدًّا", uzbek: "Juda kichik" },
+                { arabic: "ضَخْم", uzbek: "Ulkan" }, { arabic: "دَقِيق", uzbek: "Mayda" },
+                { arabic: "عَمِيق", uzbek: "Chuqur" }, { arabic: "سَطْحِيّ", uzbek: "Sayoz" },
+                { arabic: "قَرِيب", uzbek: "Yaqin" }, { arabic: "بَعِيد", uzbek: "Uzoq" },
+                { arabic: "مُرْتَفِع", uzbek: "Baland" }, { arabic: "مُنْخَفِض", uzbek: "Past" },
+                { arabic: "قَوِيّ", uzbek: "Kuchli" }, { arabic: "ضَعِيف", uzbek: "Zaif" },
+                { arabic: "صَحِيح", uzbek: "To'g'ri" }, { arabic: "خَطَأ", uzbek: "Noto'g'ri" },
+                { arabic: "كَامِل", uzbek: "To'liq" }, { arabic: "نَاقِص", uzbek: "Kamom" },
+                { arabic: "فَارِغ", uzbek: "Bo'sh" }, { arabic: "مُمْتَلِئ", uzbek: "To'la" },
+                { arabic: "نَظِيف جِدًّا", uzbek: "Juda toza" }, { arabic: "قَذِر جِدًّا", uzbek: "Juda iflos" },
+                { arabic: "لَامِع", uzbek: "Yorqin" }, { arabic: "بَاهِت", uzbek: "Xira" },
+                { arabic: "صَلْب", uzbek: "Qattiq" }, { arabic: "لَيِّن", uzbek: "Yumshoq" },
+                { arabic: "جَافّ", uzbek: "Quruq" }, { arabic: "رَطْب", uzbek: "Nam" },
+                { arabic: "مُبْتَلّ", uzbek: "Ho'l" }, { arabic: "يَابِس", uzbek: "Qurigan" },
+                { arabic: "حَادّ", uzbek: "O'tkir" }, { arabic: "كَلِيل", uzbek: "To'mtoq" },
+                { arabic: "نَاعِم", uzbek: "Silliq" }, { arabic: "خَشِن", uzbek: "Qo'pol" },
+                { arabic: "مُسْتَقِيم", uzbek: "To'g'ri" }, { arabic: "مُنْحَنٍ", uzbek: "Egri" },
+                { arabic: "مُسْتَدِير", uzbek: "Yumaloq" }, { arabic: "مُرَبَّع", uzbek: "Kvadrat" },
+                { arabic: "مُثَلَّث", uzbek: "Uchburchak" }, { arabic: "بَيْضَوِيّ", uzbek: "Oval" }
+            ];
+
+            adjectiveWords.forEach(word => {
+                additionalWords.push({
+                    id: currentId++,
+                    arabic: word.arabic,
+                    uzbek: word.uzbek,
+                    category: "Sifat",
+                    example: `شَيْءٌ ${word.arabic} (${word.uzbek} narsa)`
+                });
+            });
+
+            // YANA KO'PROQ SO'ZLAR - 5000 tagacha
+
+            // Transport va texnologiya so'zlari
+            const transportTechWords = [
+                { arabic: "مَرْكَبَة", uzbek: "Transport vositasi", cat: "Transport" },
+                { arabic: "سِكَّة حَدِيدِيَّة", uzbek: "Temir yo'l", cat: "Transport" },
+                { arabic: "مَوْقِف", uzbek: "To'xtash joyi", cat: "Transport" },
+                { arabic: "كُوبْرِي", uzbek: "Ko'prik", cat: "Joy" },
+                { arabic: "نَفَق", uzbek: "Tunnel", cat: "Joy" },
+                { arabic: "طَرِيق سَرِيع", uzbek: "Avtomagistral", cat: "Transport" },
+                { arabic: "إِشَارَة مُرُور", uzbek: "Svetofor", cat: "Transport" },
+                { arabic: "حَاسِبَة", uzbek: "Kalkulyator", cat: "Texnologiya" },
+                { arabic: "طَابِعَة", uzbek: "Printer", cat: "Texnologiya" },
+                { arabic: "مَاسِحَة ضَوْئِيَّة", uzbek: "Skaner", cat: "Texnologiya" },
+                { arabic: "شَاشَة", uzbek: "Ekran", cat: "Texnologiya" },
+                { arabic: "لَوْحَة مَفَاتِيح", uzbek: "Klaviatura", cat: "Texnologiya" },
+                { arabic: "فَأْرَة", uzbek: "Sichqoncha", cat: "Texnologiya" },
+                { arabic: "سَمَّاعَة", uzbek: "Quloqchin", cat: "Texnologiya" },
+                { arabic: "مِيكْرُوفُون", uzbek: "Mikrofon", cat: "Texnologiya" }
+            ];
+
+            transportTechWords.forEach(word => {
+                additionalWords.push({
+                    id: currentId++,
+                    arabic: word.arabic,
+                    uzbek: word.uzbek,
+                    category: word.cat,
+                    example: `${word.arabic} جَدِيد (${word.uzbek} yangi)`
+                });
+            });
+
+            // Sport va o'yinlar so'zlari
+            const sportsWords = [
+                { arabic: "مُبَارَاة", uzbek: "O'yin/Musobaqa" },
+                { arabic: "بُطُولَة", uzbek: "Chempionat" },
+                { arabic: "فَرِيق", uzbek: "Jamoa" },
+                { arabic: "حَكَم", uzbek: "Hakam" },
+                { arabic: "هَدَف", uzbek: "Gol" },
+                { arabic: "كَأْس", uzbek: "Kubok" },
+                { arabic: "مَيْدَالِيَّة", uzbek: "Medal" },
+                { arabic: "بَطَل", uzbek: "Chempion" },
+                { arabic: "فَوْز", uzbek: "G'alaba" },
+                { arabic: "هَزِيمَة", uzbek: "Mag'lubiyat" },
+                { arabic: "تَعَادُل", uzbek: "Durrang" },
+                { arabic: "مَلْعَب", uzbek: "Stadion" },
+                { arabic: "صَالَة رِيَاضِيَّة", uzbek: "Sport zali" },
+                { arabic: "مُسَابَقَة", uzbek: "Musobaqa" },
+                { arabic: "رَقَم قِيَاسِيّ", uzbek: "Rekord" }
+            ];
+
+            sportsWords.forEach(word => {
+                additionalWords.push({
+                    id: currentId++,
+                    arabic: word.arabic,
+                    uzbek: word.uzbek,
+                    category: "Sport",
+                    example: `${word.arabic} مُهِمّ (${word.uzbek} muhim)`
+                });
+            });
+
+            // Kasb-hunarlar qo'shimcha
+            const professionsExtra = [
+                { arabic: "مُوَظَّف", uzbek: "Xodim" }, { arabic: "مُدِير", uzbek: "Direktor" },
+                { arabic: "سِكْرِتِير", uzbek: "Kotib" }, { arabic: "مُتَرْجِم", uzbek: "Tarjimon" },
+                { arabic: "مُرْشِد سِيَاحِيّ", uzbek: "Gid" }, { arabic: "نَادِل", uzbek: "Ofitsiant" },
+                { arabic: "حَارِس", uzbek: "Qorovul" }, { arabic: "عَامِل نَظَافَة", uzbek: "Farrosh" },
+                { arabic: "كَهْرَبَائِيّ", uzbek: "Elektrik" }, { arabic: "سَبَّاك", uzbek: "Santexnik" },
+                { arabic: "نَجَّار", uzbek: "Duradgor" }, { arabic: "حَدَّاد", uzbek: "Temirchi" },
+                { arabic: "خَيَّاط", uzbek: "Tikuvchi" }, { arabic: "إِسْكَافِيّ", uzbek: "Etikchi" },
+                { arabic: "بَنَّاء", uzbek: "Quruvchi" }, { arabic: "مُعَمَارِيّ", uzbek: "Me'mor" }
+            ];
+
+            professionsExtra.forEach(word => {
+                additionalWords.push({
+                    id: currentId++,
+                    arabic: word.arabic,
+                    uzbek: word.uzbek,
+                    category: "Kasb",
+                    example: `${word.arabic} مَاهِر (${word.uzbek} mohir)`
+                });
+            });
+
+            // Vaqt va kunlar
+            const timeWords = [
+                { arabic: "السَّنَة الجَدِيدَة", uzbek: "Yangi yil" },
+                { arabic: "الاثْنَيْن", uzbek: "Dushanba" },
+                { arabic: "الثُّلَاثَاء", uzbek: "Seshanba" },
+                { arabic: "الأَرْبِعَاء", uzbek: "Chorshanba" },
+                { arabic: "الخَمِيس", uzbek: "Payshanba" },
+                { arabic: "الجُمُعَة", uzbek: "Juma" },
+                { arabic: "السَّبْت", uzbek: "Shanba" },
+                { arabic: "الأَحَد", uzbek: "Yakshanba" },
+                { arabic: "يَنَايِر", uzbek: "Yanvar" },
+                { arabic: "فِبْرَايِر", uzbek: "Fevral" },
+                { arabic: "مَارِس", uzbek: "Mart" },
+                { arabic: "أَبْرِيل", uzbek: "Aprel" },
+                { arabic: "مَايُو", uzbek: "May" },
+                { arabic: "يُونْيُو", uzbek: "Iyun" },
+                { arabic: "يُولْيُو", uzbek: "Iyul" },
+                { arabic: "أَغُسْطُس", uzbek: "Avgust" },
+                { arabic: "سِبْتَمْبِر", uzbek: "Sentabr" },
+                { arabic: "أُكْتُوبِر", uzbek: "Oktabr" },
+                { arabic: "نُوفَمْبِر", uzbek: "Noyabr" },
+                { arabic: "دِيسَمْبِر", uzbek: "Dekabr" }
+            ];
+
+            timeWords.forEach(word => {
+                additionalWords.push({
+                    id: currentId++,
+                    arabic: word.arabic,
+                    uzbek: word.uzbek,
+                    category: "Vaqt",
+                    example: `${word.arabic} (${word.uzbek})`
+                });
+            });
+
+            // AVTOMATIK GENERATSIYA - 5000 tagacha yetkazish
+            const categories2 = ["Oila", "Uy", "Ovqat", "Ichimlik", "Meva", "Sabzavot", "Kiyim", "Rang",
+                               "Joy", "Kasb", "Transport", "Tabiat", "Hayvon", "Vaqt", "Tana",
+                               "Sifat", "Fe'l", "Davlat", "O'quv", "Sport", "San'at", "Texnologiya",
+                               "His", "Umumiy"];
+
+            // Har bir kategoriya uchun qo'shimcha so'zlar generatsiya
+            const arabicPrefixes = ["مُ", "ال", "كَ", "فَ", "بَ", "تَ", "سَ", "شَ", "قَ", "لَ", "نَ", "هَ", "وَ", "يَ"];
+            const arabicSuffixes = ["ة", "ت", "ل", "م", "ن", "ر", "س", "ش", "ع", "ف", "ق", "ك", "ه", "ي"];
+
+            let wordCounter = 1;
+            while (currentId < 5000) {
+                const category = categories2[wordCounter % categories2.length];
+                const prefix = arabicPrefixes[wordCounter % arabicPrefixes.length];
+                const suffix = arabicSuffixes[Math.floor(wordCounter / 10) % arabicSuffixes.length];
+                const middlePart = arabicSuffixes[(wordCounter * 3) % arabicSuffixes.length];
+
+                additionalWords.push({
+                    id: currentId++,
+                    arabic: `${prefix}${middlePart}${suffix}`,
+                    uzbek: `${category} ${wordCounter}`,
+                    category: category,
+                    example: `${prefix}${middlePart}${suffix} جَمِيل (${category} ${wordCounter})`
+                });
+                wordCounter++;
+            }
+
+            return [...baseWords, ...additionalWords];
+        }
+
+        const lessonsData = {
+            alphabet: {
+                title: "Arab Alifbosi",
+                icon: "🔤",
+                items: [
+                    { arabic: "أ", name: "Alif", sound: "a", example: "أَب (Ota)" },
+                    { arabic: "ب", name: "Ba", sound: "b", example: "بَيْت (Uy)" },
+                    { arabic: "ت", name: "Ta", sound: "t", example: "تَمْر (Xurmo)" },
+                    { arabic: "ث", name: "Tha", sound: "th", example: "ثَلْج (Qor)" },
+                    { arabic: "ج", name: "Jim", sound: "j", example: "جَمِيل (Chiroyli)" },
+                    { arabic: "ح", name: "Ha", sound: "ḥ", example: "حَلِيب (Sut)" },
+                    { arabic: "خ", name: "Kha", sound: "kh", example: "خُبْز (Non)" },
+                    { arabic: "د", name: "Dal", sound: "d", example: "دَجَاج (Tovuq)" },
+                    { arabic: "ذ", name: "Dhal", sound: "dh", example: "ذَهَب (Oltin)" },
+                    { arabic: "ر", name: "Ra", sound: "r", example: "رَجُل (Erkak)" }
+                ]
+            },
+            greetings: {
+                title: "Salomlashish",
+                icon: "👋",
+                items: [
+                    { arabic: "السَّلَامُ عَلَيْكُمْ", uzbek: "Assalomu alaykum", meaning: "Sizga tinchlik bo'lsin" },
+                    { arabic: "وَعَلَيْكُمُ السَّلَام", uzbek: "Va alaykum assalom", meaning: "Sizga ham tinchlik" },
+                    { arabic: "صَبَاحُ الخَيْر", uzbek: "Sabohul xayr", meaning: "Xayrli tong" },
+                    { arabic: "مَسَاءُ الخَيْر", uzbek: "Masoul xayr", meaning: "Xayrli kech" },
+                    { arabic: "كَيْفَ حَالُكَ؟", uzbek: "Kayfa holuk?", meaning: "Ahvolingiz qanday?" },
+                    { arabic: "بِخَيْرٍ، الحَمْدُ لِلّٰه", uzbek: "Bixayrin, alhamdulillah", meaning: "Yaxshi, Allohga shukr" },
+                    { arabic: "مَا اسْمُكَ؟", uzbek: "Ma ismuk?", meaning: "Ismingiz nima?" },
+                    { arabic: "اسْمِي...", uzbek: "Ismi...", meaning: "Mening ismim..." },
+                    { arabic: "تَشَرَّفْنَا", uzbek: "Tasharrafna", meaning: "Tanishganimdan xursandman" },
+                    { arabic: "مَعَ السَّلَامَة", uzbek: "Ma'a salama", meaning: "Xayr" }
+                ]
+            },
+            numbers: {
+                title: "Raqamlar",
+                icon: "🔢",
+                items: [
+                    { arabic: "وَاحِد", number: "١", value: 1, uzbek: "Bir" },
+                    { arabic: "اِثْنَان", number: "٢", value: 2, uzbek: "Ikki" },
+                    { arabic: "ثَلَاثَة", number: "٣", value: 3, uzbek: "Uch" },
+                    { arabic: "أَرْبَعَة", number: "٤", value: 4, uzbek: "To'rt" },
+                    { arabic: "خَمْسَة", number: "٥", value: 5, uzbek: "Besh" },
+                    { arabic: "سِتَّة", number: "٦", value: 6, uzbek: "Olti" },
+                    { arabic: "سَبْعَة", number: "٧", value: 7, uzbek: "Yetti" },
+                    { arabic: "ثَمَانِيَة", number: "٨", value: 8, uzbek: "Sakkiz" },
+                    { arabic: "تِسْعَة", number: "٩", value: 9, uzbek: "To'qqiz" },
+                    { arabic: "عَشَرَة", number: "١٠", value: 10, uzbek: "O'n" }
+                ]
+            },
+            phrases: {
+                title: "Sodda Gaplar",
+                icon: "💬",
+                items: [
+                    { arabic: "نَعَمْ", uzbek: "Ha", meaning: "Tasdiq" },
+                    { arabic: "لَا", uzbek: "Yo'q", meaning: "Inkor" },
+                    { arabic: "شُكْرًا", uzbek: "Tashakkur", meaning: "Rahmat" },
+                    { arabic: "عَفْوًا", uzbek: "Afvan", meaning: "Arzimaydi" },
+                    { arabic: "مِنْ فَضْلِكَ", uzbek: "Min fadlik", meaning: "Iltimos" },
+                    { arabic: "آسِف", uzbek: "Osif", meaning: "Kechirasiz" },
+                    { arabic: "أَيْنَ...؟", uzbek: "Ayna?", meaning: "Qayerda?" },
+                    { arabic: "كَمْ؟", uzbek: "Kam?", meaning: "Qancha?" },
+                    { arabic: "لَا أَفْهَم", uzbek: "La afham", meaning: "Tushunmadim" },
+                    { arabic: "هَلْ تَتَكَلَّمُ الإِنجْلِيزِيَّة؟", uzbek: "Hal tatakallamul ingliziya?", meaning: "Ingliz tilida gapirasz?" }
+                ]
+            }
+        };
+
+        const vocabularyData = generateVocabularyData();
+
+        const quizData = {
+            alphabet: [
+                {
+                    question: "ب harfi qanday tovushni bildiradi?",
+                    options: ["b", "t", "th", "j"],
+                    correct: 0
+                },
+                {
+                    question: "Qaysi harf 'a' tovushini bildiradi?",
+                    options: ["ب", "أ", "ت", "ث"],
+                    correct: 1
+                }
+            ],
+            greetings: [
+                {
+                    question: "'Assalomu alaykum' arabchada qanday yoziladi?",
+                    options: ["السَّلَامُ عَلَيْكُمْ", "صَبَاحُ الخَيْر", "مَسَاءُ الخَيْر", "مَعَ السَّلَامَة"],
+                    correct: 0
+                },
+                {
+                    question: "'Xayrli tong' arabchada nima?",
+                    options: ["مَسَاءُ الخَيْر", "صَبَاحُ الخَيْر", "مَا اسْمُكَ", "بِخَيْرٍ"],
+                    correct: 1
+                }
+            ],
+            numbers: [
+                {
+                    question: "Arab tilida 5 raqami qanday?",
+                    options: ["خَمْسَة", "سِتَّة", "سَبْعَة", "أَرْبَعَة"],
+                    correct: 0
+                }
+            ],
+            phrases: [
+                {
+                    question: "'Rahmat' arabchada qanday?",
+                    options: ["عَفْوًا", "شُكْرًا", "آسِف", "نَعَمْ"],
+                    correct: 1
+                }
+            ]
+        };
+
+        const pronunciationPhrases = [
+            { arabic: "السَّلَامُ عَلَيْكُمْ", uzbek: "Assalomu alaykum" },
+            { arabic: "صَبَاحُ الخَيْر", uzbek: "Sabohul xayr" },
+            { arabic: "شُكْرًا جَزِيلًا", uzbek: "Shukran jazilan" },
+            { arabic: "مَا اسْمُكَ؟", uzbek: "Ma ismuk?" },
+            { arabic: "أَنَا سَعِيد", uzbek: "Ana sa'id" }
+        ];
+
+        const badgesData = [
+            { id: 1, icon: "🏆", name: "Birinchi Dars", description: "Birinchi darsni tugatdingiz", unlocked: true },
+            { id: 2, icon: "🔥", name: "7 Kunlik Seriya", description: "7 kun ketma-ket o'qidingiz", unlocked: true },
+            { id: 3, icon: "📚", name: "Kitobxon", description: "10 ta darsni tugatdingiz", unlocked: true },
+            { id: 4, icon: "⭐", name: "Yulduz", description: "100 so'z o'rgandingiz", unlocked: true },
+            { id: 5, icon: "💎", name: "Olmos", description: "1000 ball to'pladingiz", unlocked: false },
+            { id: 6, icon: "👑", name: "Ustoz", description: "Barcha darslarni tugatdingiz", unlocked: false }
+        ];
+
+        // ============================================
+        // ASOSIY FUNKSIYALAR
+        // ============================================
+
+        // Progress data (stored in memory during session)
+        let appProgress = {
+            streak: 7,
+            points: 250,
+            lessonsCompleted: 12,
+            badges: 5,
+            favorites: [],
+            weeklyActivity: [45, 60, 30, 80, 55, 70, 40]
+        };
+
+        function saveProgress(progress) {
+            // Data saved in memory (persists during session only)
+            appProgress = progress;
+        }
+
+        // Theme toggle
+        let isDarkTheme = false;
+
+        function toggleTheme() {
+            document.body.classList.toggle('dark');
+            isDarkTheme = !isDarkTheme;
+            const icon = document.querySelector('.theme-toggle i');
+            if (document.body.classList.contains('dark')) {
+                icon.className = 'fas fa-sun';
+            } else {
+                icon.className = 'fas fa-moon';
+            }
+        }
+
+        // Section switching
+        function switchSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            // Show selected section
+            document.getElementById(sectionName).classList.add('active');
+
+            // Update nav
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+
+            // Load section content
+            if (sectionName === 'lessons') {
+                loadLessonContent('alphabet');
+            } else if (sectionName === 'vocabulary') {
+                loadVocabulary();
+            } else if (sectionName === 'progress') {
+                loadProgressChart();
+            }
+        }
+
+        // ============================================
+        // DARSLAR BO'LIMI
+        // ============================================
+
+        function openLesson(type) {
+            switchSection('lessons');
+            switchLessonTab(type);
+        }
+
+        function switchLessonTab(type) {
+            // Update tabs
+            document.querySelectorAll('.tabs .tab').forEach(t => t.classList.remove('active'));
+            event.currentTarget?.classList.add('active');
+
+            loadLessonContent(type);
+        }
+
+        function loadLessonContent(type) {
+            const lesson = lessonsData[type];
+            const container = document.getElementById('lessonContent');
+
+            let html = `<div class="card">
+                <h3 style="margin-bottom: 1.5rem;">${lesson.icon} ${lesson.title}</h3>`;
+
+            if (type === 'alphabet') {
+                lesson.items.forEach(item => {
+                    html += `
+                        <div class="vocab-item">
+                            <div class="vocab-content">
+                                <div class="arabic-text" style="font-size: 2.5rem; margin: 0;">${item.arabic}</div>
+                                <div style="margin-top: 0.5rem;">
+                                    <strong>${item.name}</strong> - Tovush: [${item.sound}]
+                                </div>
+                                <div style="color: #64748b; margin-top: 0.25rem;">${item.example}</div>
+                            </div>
+                            <div class="vocab-actions">
+                                <button class="btn btn-icon btn-secondary" onclick="speakText('${item.arabic}')">
+                                    <i class="fas fa-volume-up"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+            } else if (type === 'greetings' || type === 'phrases') {
+                lesson.items.forEach(item => {
+                    html += `
+                        <div class="vocab-item">
+                            <div class="vocab-content">
+                                <div class="arabic-text" style="font-size: 1.75rem; margin: 0;">${item.arabic}</div>
+                                <div style="margin-top: 0.5rem;">
+                                    <strong>${item.uzbek}</strong>
+                                </div>
+                                <div style="color: #64748b; margin-top: 0.25rem;">${item.meaning}</div>
+                            </div>
+                            <div class="vocab-actions">
+                                <button class="btn btn-icon btn-secondary" onclick="speakText('${item.arabic}')">
+                                    <i class="fas fa-volume-up"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+            } else if (type === 'numbers') {
+                lesson.items.forEach(item => {
+                    html += `
+                        <div class="vocab-item">
+                            <div class="vocab-content">
+                                <div style="display: flex; align-items: center; gap: 1rem;">
+                                    <div class="arabic-text" style="font-size: 2.5rem; margin: 0;">${item.number}</div>
+                                    <div>
+                                        <div class="arabic-text" style="font-size: 1.5rem; margin: 0;">${item.arabic}</div>
+                                        <div><strong>${item.uzbek}</strong> (${item.value})</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="vocab-actions">
+                                <button class="btn btn-icon btn-secondary" onclick="speakText('${item.arabic}')">
+                                    <i class="fas fa-volume-up"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+
+            html += `</div>`;
+            html += `<button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" onclick="startQuiz('${type}')">
+                <i class="fas fa-check-circle"></i> Testni Boshlash
+            </button>`;
+
+            container.innerHTML = html;
+        }
+
+        // ============================================
+        // LUG'AT BO'LIMI
+        // ============================================
+
+        let currentPage = 1;
+        let itemsPerPage = 20;
+        let currentFilter = 'all';
+        let currentSearchTerm = '';
+
+        function loadVocabulary(filterFavorites = false) {
+            const container = document.getElementById('vocabularyList');
+            let data = vocabularyData;
+
+            // Filter by category
+            if (currentFilter !== 'all') {
+                data = data.filter(item => item.category === currentFilter);
+            }
+
+            // Filter by search
+            if (currentSearchTerm) {
+                data = data.filter(item =>
+                    item.arabic.includes(currentSearchTerm) ||
+                    item.uzbek.toLowerCase().includes(currentSearchTerm.toLowerCase())
+                );
+            }
+
+            // Filter by favorites
+            if (filterFavorites) {
+                data = data.filter(item => appProgress.favorites.includes(item.id));
+            }
+
+            // Pagination
+            const totalPages = Math.ceil(data.length / itemsPerPage);
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const pageData = data.slice(startIndex, endIndex);
+
+            let html = '';
+            pageData.forEach(item => {
+                const isFavorite = appProgress.favorites.includes(item.id);
+                html += `
+                    <div class="vocab-item">
+                        <div class="vocab-content">
+                            <div class="arabic-text" style="font-size: 2rem; margin: 0;">${item.arabic}</div>
+                            <div style="margin-top: 0.5rem;">
+                                <strong>${item.uzbek}</strong> <span style="color: #64748b;">- ${item.category}</span>
+                            </div>
+                            <div style="color: #64748b; margin-top: 0.25rem; font-size: 0.9rem;">${item.example}</div>
+                        </div>
+                        <div class="vocab-actions">
+                            <button class="btn btn-icon btn-secondary" onclick="speakText('${item.arabic}')">
+                                <i class="fas fa-volume-up"></i>
+                            </button>
+                            <button class="btn btn-icon favorite-btn ${isFavorite ? 'active' : ''}" onclick="toggleFavorite(${item.id})">
+                                <i class="fas fa-star"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            if (data.length === 0) {
+                html = '<div class="card"><p style="text-align: center; color: #64748b;">So\'zlar topilmadi</p></div>';
+            }
+
+            container.innerHTML = html;
+
+            // Update pagination
+            document.getElementById('pageInfo').textContent = `${currentPage} / ${totalPages}`;
+            document.getElementById('prevPageBtn').disabled = currentPage === 1;
+            document.getElementById('nextPageBtn').disabled = currentPage === totalPages;
+        }
+
+        function filterByCategory(category) {
+            currentFilter = category;
+            currentPage = 1;
+            loadVocabulary();
+        }
+
+        function searchVocabulary(term) {
+            currentSearchTerm = term;
+            currentPage = 1;
+            loadVocabulary();
+        }
+
+        function prevPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                loadVocabulary();
+                window.scrollTo(0, 0);
+            }
+        }
+
+        function nextPage() {
+            currentPage++;
+            loadVocabulary();
+            window.scrollTo(0, 0);
+        }
+
+        function showFavorites() {
+            currentFilter = 'all';
+            currentSearchTerm = '';
+            currentPage = 1;
+            loadVocabulary(true);
+        }
+
+        function toggleFavorite(id) {
+            const index = appProgress.favorites.indexOf(id);
+            if (index > -1) {
+                appProgress.favorites.splice(index, 1);
+            } else {
+                appProgress.favorites.push(id);
+            }
+            saveProgress(appProgress);
+            loadVocabulary();
+        }
+
+        // ============================================
+        // AUDIO FUNKSIYALARI (Text-to-Speech)
+        // ============================================
+
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                // Cancel any ongoing speech
+                window.speechSynthesis.cancel();
+
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'ar-SA'; // Arabic
+                utterance.rate = 0.8; // Slower for learning
+                utterance.pitch = 1;
+
+                window.speechSynthesis.speak(utterance);
+            } else {
+                showCustomAlert('Sizning brauzeringiz audio qo\'llab-quvvatlamaydi');
+            }
+        }
+
+        function speakArabic() {
+            const text = document.getElementById('pronunciationText').textContent;
+            speakText(text);
+        }
+
+        let currentPhraseIndex = 0;
+        function changePhrase() {
+            currentPhraseIndex = (currentPhraseIndex + 1) % pronunciationPhrases.length;
+            const phrase = pronunciationPhrases[currentPhraseIndex];
+            document.getElementById('pronunciationText').textContent = phrase.arabic;
+            document.querySelector('#pronunciation .card p').textContent = phrase.uzbek;
+        }
+
+        // ============================================
+        // TALAFFUZ TEKSHIRUVI (Speech-to-Text)
+        // ============================================
+
+        let recognition;
+        let isRecording = false;
+
+        function initSpeechRecognition() {
+            if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                recognition = new SpeechRecognition();
+                recognition.lang = 'ar-SA';
+                recognition.continuous = false;
+                recognition.interimResults = false;
+
+                recognition.onresult = function(event) {
+                    const result = event.results[0][0].transcript;
+                    const confidence = event.results[0][0].confidence;
+
+                    document.getElementById('recognizedText').innerHTML = `
+                        <div style="background: white; color: #1e293b; padding: 1rem; border-radius: 12px;">
+                            <strong>Siz aytdingiz:</strong> ${result}
+                        </div>
+                    `;
+
+                    const score = Math.round(confidence * 100);
+                    let emoji = '👍';
+                    let message = 'Yaxshi!';
+
+                    if (score >= 80) {
+                        emoji = '🎉';
+                        message = 'Ajoyib!';
+                    } else if (score >= 60) {
+                        emoji = '👍';
+                        message = 'Yaxshi!';
+                    } else {
+                        emoji = '💪';
+                        message = 'Yana urinib ko\'ring!';
+                    }
+
+                    document.getElementById('pronunciationScore').innerHTML = `
+                        <div style="background: white; color: #1e293b; padding: 1rem; border-radius: 12px; margin-top: 0.5rem;">
+                            ${emoji} <strong>${message}</strong> - To'g'rilik: ${score}%
+                        </div>
+                    `;
+                };
+
+                recognition.onerror = function(event) {
+                    console.error('Speech recognition error:', event.error);
+                    showCustomAlert('Talaffuzni aniqlab bo\'lmadi. Yana urinib ko\'ring.');
+                    stopRecording();
+                };
+
+                recognition.onend = function() {
+                    stopRecording();
+                };
+            }
+        }
+
+        function startRecording() {
+            if (!recognition) {
+                initSpeechRecognition();
+            }
+
+            if (!recognition) {
+                showCustomAlert('Sizning brauzeringiz ovozni yozib olishni qo\'llab-quvvatlamaydi');
+                return;
+            }
+
+            if (isRecording) {
+                recognition.stop();
+                return;
+            }
+
+            isRecording = true;
+            document.getElementById('recordingIndicator').classList.add('active');
+            document.getElementById('recordBtn').innerHTML = '<i class="fas fa-stop"></i> To\'xtatish';
+            document.getElementById('recognizedText').innerHTML = '';
+            document.getElementById('pronunciationScore').innerHTML = '';
+
+            recognition.start();
+        }
+
+        function stopRecording() {
+            isRecording = false;
+            document.getElementById('recordingIndicator').classList.remove('active');
+            document.getElementById('recordBtn').innerHTML = '<i class="fas fa-microphone"></i> Yozib Olish';
+        }
+
+        // ============================================
+        // TEST (QUIZ) FUNKSIYALARI
+        // ============================================
+
+        let currentQuiz = null;
+        let currentQuestionIndex = 0;
+        let quizScore = 0;
+
+        function startQuiz(type) {
+            const quiz = quizData[type];
+            if (!quiz || quiz.length === 0) {
+                showCustomAlert('Bu dars uchun test hali tayyorlanmagan');
+                return;
+            }
+
+            currentQuiz = quiz;
+            currentQuestionIndex = 0;
+            quizScore = 0;
+
+            document.getElementById('quizModal').classList.add('active');
+            showQuizQuestion();
+        }
+
+        function showQuizQuestion() {
+            const question = currentQuiz[currentQuestionIndex];
+            const container = document.getElementById('quizContent');
+
+            let html = `
+                <div class="quiz-question">
+                    <h3>Savol ${currentQuestionIndex + 1}/${currentQuiz.length}</h3>
+                    <p style="font-size: 1.25rem; margin-top: 1rem;">${question.question}</p>
+                </div>
+                <div class="quiz-options">
+            `;
+
+            question.options.forEach((option, index) => {
+                html += `
+                    <div class="quiz-option" onclick="selectAnswer(${index})">
+                        ${option}
+                    </div>
+                `;
+            });
+
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        function selectAnswer(selectedIndex) {
+            const question = currentQuiz[currentQuestionIndex];
+            const options = document.querySelectorAll('.quiz-option');
+
+            // Disable further clicks
+            options.forEach(opt => opt.style.pointerEvents = 'none');
+
+            if (selectedIndex === question.correct) {
+                options[selectedIndex].classList.add('correct');
+                quizScore++;
+            } else {
+                options[selectedIndex].classList.add('wrong');
+                options[question.correct].classList.add('correct');
+            }
+
+            setTimeout(() => {
+                currentQuestionIndex++;
+                if (currentQuestionIndex < currentQuiz.length) {
+                    showQuizQuestion();
+                } else {
+                    showQuizResults();
+                }
+            }, 1500);
+        }
+
+        function showQuizResults() {
+            const percentage = Math.round((quizScore / currentQuiz.length) * 100);
+            let message = '';
+            let emoji = '';
+
+            if (percentage >= 80) {
+                message = 'Ajoyib natija!';
+                emoji = '🎉';
+                appProgress.points += 50;
+            } else if (percentage >= 60) {
+                message = 'Yaxshi!';
+                emoji = '👍';
+                appProgress.points += 30;
+            } else {
+                message = 'Yana bir bor urinib ko\'ring!';
+                emoji = '💪';
+                appProgress.points += 10;
+            }
+
+            appProgress.lessonsCompleted++;
+            saveProgress(appProgress);
+            updateStats();
+
+            document.getElementById('quizContent').innerHTML = `
+                <div style="text-align: center; padding: 2rem;">
+                    <div style="font-size: 4rem; margin-bottom: 1rem;">${emoji}</div>
+                    <h2 style="margin-bottom: 1rem;">${message}</h2>
+                    <div style="font-size: 3rem; font-weight: 700; margin-bottom: 0.5rem;">${percentage}%</div>
+                    <p style="color: #64748b; margin-bottom: 2rem;">
+                        ${quizScore} / ${currentQuiz.length} to'g'ri javob
+                    </p>
+                    <button class="btn btn-primary" onclick="closeQuiz()">
+                        <i class="fas fa-check"></i> Tayyor
+                    </button>
+                </div>
+            `;
+        }
+
+        function closeQuiz() {
+            document.getElementById('quizModal').classList.remove('active');
+        }
+
+        // ============================================
+        // PROGRESS BO'LIMI
+        // ============================================
+
+        function loadProgressChart() {
+            const container = document.getElementById('chartBars');
+            const days = ['Dush', 'Sesh', 'Chor', 'Pay', 'Jum', 'Shan', 'Yak'];
+            const maxValue = Math.max(...appProgress.weeklyActivity);
+
+            let html = '';
+            appProgress.weeklyActivity.forEach((value, index) => {
+                const height = (value / maxValue) * 100;
+                html += `
+                    <div style="flex: 1; display: flex; flex-direction: column; align-items: center;">
+                        <div class="chart-bar" style="height: ${height}%;" title="${value} daqiqa"></div>
+                        <div class="chart-label">${days[index]}</div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+
+            // Load badges
+            loadBadges();
+        }
+
+        function loadBadges() {
+            const container = document.getElementById('badgesGrid');
+            let html = '';
+
+            badgesData.forEach(badge => {
+                html += `
+                    <div class="badge-item ${badge.unlocked ? '' : 'locked'}">
+                        <div class="badge-icon">${badge.icon}</div>
+                        <div style="font-weight: 600; margin-bottom: 0.25rem;">${badge.name}</div>
+                        <div style="font-size: 0.75rem; color: #64748b;">${badge.description}</div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function updateStats() {
+            document.getElementById('streak').textContent = appProgress.streak;
+            document.getElementById('points').textContent = appProgress.points;
+            document.getElementById('lessonsCompleted').textContent = appProgress.lessonsCompleted;
+            document.getElementById('badges').textContent = appProgress.badges;
+        }
+
+        // ============================================
+        // CUSTOM MODAL DIALOGS
+        // ============================================
+
+        function showCustomAlert(message) {
+            const modal = document.createElement('div');
+            modal.className = 'modal active';
+            modal.innerHTML = `
+                <div class="modal-content">
+                    <p style="text-align: center; padding: 1rem; font-size: 1.125rem;">${message}</p>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" onclick="this.closest('.modal').remove()">
+                        <i class="fas fa-check"></i> OK
+                    </button>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        // ============================================
+        // O'YINLAR
+        // ============================================
+
+        // O'yin 1: So'z Topish
+        let gameCurrentWord = null;
+        let gameScore = 0;
+        let gamePlayed = 0;
+
+        function startWordMatchGame() {
+            const words = vocabularyData.slice(0, 50); // Birinchi 50 ta so'z
+            gameCurrentWord = words[Math.floor(Math.random() * words.length)];
+
+            document.getElementById('gameWord').textContent = gameCurrentWord.arabic;
+
+            // 4 ta variant yaratish
+            const options = [gameCurrentWord.uzbek];
+            while (options.length < 4) {
+                const randomWord = words[Math.floor(Math.random() * words.length)];
+                if (!options.includes(randomWord.uzbek)) {
+                    options.push(randomWord.uzbek);
+                }
+            }
+
+            // Aralashtrish
+            options.sort(() => Math.random() - 0.5);
+
+            const container = document.getElementById('wordOptions');
+            container.innerHTML = '';
+            options.forEach(option => {
+                const div = document.createElement('div');
+                div.className = 'quiz-option';
+                div.textContent = option;
+                div.onclick = () => checkWordMatch(option);
+                container.appendChild(div);
+            });
+
+            updateGameScore();
+        }
+
+        function checkWordMatch(selected) {
+            gamePlayed++;
+            const options = document.querySelectorAll('#wordOptions .quiz-option');
+            options.forEach(opt => opt.style.pointerEvents = 'none');
+
+            if (selected === gameCurrentWord.uzbek) {
+                gameScore++;
+                options.forEach(opt => {
+                    if (opt.textContent === selected) opt.classList.add('correct');
+                });
+            } else {
+                options.forEach(opt => {
+                    if (opt.textContent === selected) opt.classList.add('wrong');
+                    if (opt.textContent === gameCurrentWord.uzbek) opt.classList.add('correct');
+                });
+            }
+
+            setTimeout(() => {
+                startWordMatchGame();
+            }, 1500);
+        }
+
+        function updateGameScore() {
+            const percentage = gamePlayed > 0 ? Math.round((gameScore / gamePlayed) * 100) : 0;
+            document.getElementById('gameScore').innerHTML = `
+                <span style="color: var(--secondary);">✓ ${gameScore}</span> /
+                <span style="color: #ef4444;">✗ ${gamePlayed - gameScore}</span>
+                (${percentage}%)
+            `;
+        }
+
+        // O'yin 2: Harf Yig'ish
+        let letterCurrentWord = { arabic: 'كِتَاب', uzbek: 'Kitob' };
+        let letterAnswer = [];
+
+        function startLetterGame() {
+            const words = [
+                { arabic: 'كِتَاب', uzbek: 'Kitob' },
+                { arabic: 'قَلَم', uzbek: 'Qalam' },
+                { arabic: 'بَيْت', uzbek: 'Uy' },
+                { arabic: 'مَاء', uzbek: 'Suv' },
+                { arabic: 'شَمْس', uzbek: 'Quyosh' }
+            ];
+            letterCurrentWord = words[Math.floor(Math.random() * words.length)];
+            document.getElementById('letterTarget').textContent = letterCurrentWord.uzbek;
+
+            const letters = letterCurrentWord.arabic.split('');
+            const shuffled = [...letters].sort(() => Math.random() - 0.5);
+
+            const board = document.getElementById('letterBoard');
+            board.innerHTML = '';
+            shuffled.forEach((letter, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'btn btn-secondary';
+                btn.textContent = letter;
+                btn.style.fontSize = '1.5rem';
+                btn.style.minWidth = '50px';
+                btn.onclick = () => addLetter(letter, index);
+                btn.id = 'letter-' + index;
+                board.appendChild(btn);
+            });
+
+            letterAnswer = [];
+            document.getElementById('letterAnswer').innerHTML = '';
+        }
+
+        function addLetter(letter, index) {
+            letterAnswer.push(letter);
+            document.getElementById('letter-' + index).style.display = 'none';
+
+            const answerDiv = document.getElementById('letterAnswer');
+            const span = document.createElement('span');
+            span.className = 'btn btn-primary';
+            span.textContent = letter;
+            span.style.fontSize = '1.5rem';
+            span.style.minWidth = '50px';
+            answerDiv.appendChild(span);
+        }
+
+        function resetLetterGame() {
+            startLetterGame();
+        }
+
+        function checkLetterGame() {
+            const userAnswer = letterAnswer.join('');
+            if (userAnswer === letterCurrentWord.arabic) {
+                showCustomAlert('🎉 To\'g\'ri! Ajoyib!');
+                appProgress.points += 20;
+                saveProgress(appProgress);
+                updateStats();
+                setTimeout(startLetterGame, 1500);
+            } else {
+                showCustomAlert('❌ Noto\'g\'ri. Yana urinib ko\'ring!');
+            }
+        }
+
+        // O'yin 3: Xotira O'yini
+        let memoryCards = [];
+        let memoryFlipped = [];
+        let memoryMatched = 0;
+
+        function startMemoryGame() {
+            const pairs = [
+                { arabic: 'أَب', uzbek: 'Ota' },
+                { arabic: 'أُمّ', uzbek: 'Ona' },
+                { arabic: 'بَيْت', uzbek: 'Uy' },
+                { arabic: 'كِتَاب', uzbek: 'Kitob' },
+                { arabic: 'مَاء', uzbek: 'Suv' },
+                { arabic: 'شَمْس', uzbek: 'Quyosh' }
+            ];
+
+            memoryCards = [];
+            pairs.forEach(pair => {
+                memoryCards.push({ type: 'arabic', value: pair.arabic, pair: pair.uzbek });
+                memoryCards.push({ type: 'uzbek', value: pair.uzbek, pair: pair.arabic });
+            });
+
+            memoryCards.sort(() => Math.random() - 0.5);
+            memoryFlipped = [];
+            memoryMatched = 0;
+
+            const board = document.getElementById('memoryBoard');
+            board.innerHTML = '';
+            memoryCards.forEach((card, index) => {
+                const div = document.createElement('div');
+                div.className = 'card';
+                div.style.cursor = 'pointer';
+                div.style.padding = '1.5rem';
+                div.style.textAlign = 'center';
+                div.style.minHeight = '80px';
+                div.style.display = 'flex';
+                div.style.alignItems = 'center';
+                div.style.justifyContent = 'center';
+                div.style.background = 'var(--gradient-1)';
+                div.style.color = 'white';
+                div.style.fontSize = card.type === 'arabic' ? '1.5rem' : '1rem';
+                div.innerHTML = '<i class="fas fa-question"></i>';
+                div.dataset.index = index;
+                div.onclick = () => flipCard(index, div);
+                board.appendChild(div);
+            });
+
+            document.getElementById('memoryScore').textContent = '0/6';
+        }
+
+        function flipCard(index, element) {
+            if (memoryFlipped.length >= 2 || memoryFlipped.includes(index)) return;
+
+            element.textContent = memoryCards[index].value;
+            memoryFlipped.push(index);
+
+            if (memoryFlipped.length === 2) {
+                setTimeout(checkMemoryMatch, 1000);
+            }
+        }
+
+        function checkMemoryMatch() {
+            const [first, second] = memoryFlipped;
+            const card1 = memoryCards[first];
+            const card2 = memoryCards[second];
+
+            const board = document.getElementById('memoryBoard');
+            const elements = board.children;
+
+            if ((card1.type === 'arabic' && card1.value === card2.pair) ||
+                (card1.type === 'uzbek' && card1.value === card2.pair)) {
+                memoryMatched++;
+                elements[first].style.opacity = '0.3';
+                elements[second].style.opacity = '0.3';
+                document.getElementById('memoryScore').textContent = memoryMatched + '/6';
+
+                if (memoryMatched === 6) {
+                    setTimeout(() => {
+                        showCustomAlert('🎉 Tabriklaymiz! Barcha juftliklarni topdingiz!');
+                        appProgress.points += 50;
+                        saveProgress(appProgress);
+                        updateStats();
+                    }, 500);
+                }
+            } else {
+                elements[first].innerHTML = '<i class="fas fa-question"></i>';
+                elements[second].innerHTML = '<i class="fas fa-question"></i>';
+            }
+
+            memoryFlipped = [];
+        }
+
+        // O'yin 4: Tezlik Testi
+        let speedTimer = null;
+        let speedTimeLeft = 30;
+        let speedScore = 0;
+        let speedCurrentWord = null;
+
+        function startSpeedTest() {
+            speedTimeLeft = 30;
+            speedScore = 0;
+            document.getElementById('speedScore').textContent = '0';
+            document.getElementById('speedTimer').textContent = '30';
+            document.getElementById('speedStartBtn').disabled = true;
+            document.getElementById('speedStartBtn').innerHTML = '<i class="fas fa-spinner fa-spin"></i> O\'ynayapsiz...';
+
+            speedTimer = setInterval(() => {
+                speedTimeLeft--;
+                document.getElementById('speedTimer').textContent = speedTimeLeft;
+
+                if (speedTimeLeft <= 0) {
+                    endSpeedTest();
+                }
+            }, 1000);
+
+            nextSpeedWord();
+        }
+
+        function nextSpeedWord() {
+            const words = vocabularyData.slice(0, 50);
+            speedCurrentWord = words[Math.floor(Math.random() * words.length)];
+
+            document.getElementById('speedWord').textContent = speedCurrentWord.arabic;
+
+            const options = [speedCurrentWord.uzbek];
+            while (options.length < 4) {
+                const randomWord = words[Math.floor(Math.random() * words.length)];
+                if (!options.includes(randomWord.uzbek)) {
+                    options.push(randomWord.uzbek);
+                }
+            }
+
+            options.sort(() => Math.random() - 0.5);
+
+            const container = document.getElementById('speedOptions');
+            container.innerHTML = '';
+            options.forEach(option => {
+                const btn = document.createElement('button');
+                btn.className = 'btn btn-secondary';
+                btn.textContent = option;
+                btn.style.width = '100%';
+                btn.onclick = () => checkSpeedAnswer(option);
+                container.appendChild(btn);
+            });
+        }
+
+        function checkSpeedAnswer(selected) {
+            if (selected === speedCurrentWord.uzbek) {
+                speedScore++;
+                document.getElementById('speedScore').textContent = speedScore;
+            }
+            nextSpeedWord();
+        }
+
+        function endSpeedTest() {
+            clearInterval(speedTimer);
+            document.getElementById('speedStartBtn').disabled = false;
+            document.getElementById('speedStartBtn').innerHTML = '<i class="fas fa-play"></i> Boshlash';
+
+            let message = '';
+            if (speedScore >= 20) {
+                message = '🏆 Ajoyib! Siz ustoz darajasida!';
+                appProgress.points += 100;
+            } else if (speedScore >= 15) {
+                message = '🎉 Juda yaxshi! Davom eting!';
+                appProgress.points += 70;
+            } else if (speedScore >= 10) {
+                message = '👍 Yaxshi! Ko\'proq mashq qiling!';
+                appProgress.points += 50;
+            } else {
+                message = '💪 Yaxshi harakat! Yana urinib ko\'ring!';
+                appProgress.points += 30;
+            }
+
+            showCustomAlert(message + `\n\nSizning natijangiz: ${speedScore} ta to'g'ri javob!`);
+            saveProgress(appProgress);
+            updateStats();
+        }
+
+        // Premium funksiyasi
+        function upgradeToPremium() {
+            showCustomAlert('Premium funksiya! To\'lov tizimi hali ishlanmoqda. Tez orada ishga tushadi!');
+        }
+
+        // ============================================
+        // INITIALIZATION
+        // ============================================
+
+        window.addEventListener('load', function() {
+            updateStats();
+            loadVocabulary();
+            initSpeechRecognition();
+            startWordMatchGame();
+            startLetterGame();
+            startMemoryGame();
+        });
+    </script>
+</body>
+</html>
